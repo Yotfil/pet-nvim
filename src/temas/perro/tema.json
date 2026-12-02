@@ -1,0 +1,12 @@
+{
+  "nombre": "Perro",
+  "cuadro": { "ancho": 32, "alto": 32 },
+  "columnas": 4,
+  "filas": 4,
+  "estados": {
+    "reposo": { "fila": 0, "cuadros": 4, "duracion_ms": 2000 },
+    "hablando": { "fila": 1, "cuadros": 4, "duracion_ms": 640 },
+    "contento": { "fila": 2, "cuadros": 4, "duracion_ms": 520 },
+    "dormido": { "fila": 3, "cuadros": 4, "duracion_ms": 3600 }
+  }
+}

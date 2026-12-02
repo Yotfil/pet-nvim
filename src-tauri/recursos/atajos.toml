@@ -1,0 +1,2119 @@
+# Diccionario de atajos de la mascota.
+#
+# Edítalo a tu gusto: la mascota lo vuelve a leer la próxima vez que abras la
+# caja. Si queda un error, la caja te dice en qué línea está y sigue usando la
+# última versión válida.
+#
+# Cada [[atajo]] tiene:
+#   grupo   (obligatorio)  Grupo con el que aparece al escribir "comandos".
+#   teclas  (obligatorio)  Las teclas, escritas para leerlas tú.
+#   accion  (obligatorio)  Qué hace.
+#   claves  (opcional)     Otras palabras con las que lo buscarías. Las tildes y
+#                          las mayúsculas dan igual.
+#   propio  (opcional)     true = atajo tuyo (aparece con ★).
+#   nvim    (opcional)     Las mismas teclas en notación de Neovim. Si está, es
+#                          un mapeo de tu configuración y `mascota --verificar`
+#                          comprueba que sigue existiendo. Sin él (Vim de serie,
+#                          atajos de LSP) no se comprueba.
+#   mapeo   (opcional)     Por defecto es true cuando hay `nvim`. Pon false para
+#                          que la verificación se salte esa entrada.
+#   desc    (opcional)     Descripción de Neovim dada por buena, una por cada
+#                          tecla de `nvim`. Si cambia, la verificación avisa.
+#
+# El orden de los grupos y de los atajos en pantalla es el de este archivo.
+
+
+# ──────── Moverte entre ventanas ────────
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + h"
+accion = "Ir a la ventana de la izquierda (el explorador de archivos)"
+claves = ["panel", "split", "foco", "saltar", "cambiar de ventana", "barra lateral"]
+nvim   = ["<C-h>"]
+desc   = ["Go to Left Window"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + l"
+accion = "Ir a la ventana de la derecha (de vuelta al editor)"
+claves = ["panel", "split", "foco", "saltar", "cambiar de ventana", "volver"]
+nvim   = ["<C-l>"]
+desc   = ["Go to Right Window"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + j / Ctrl + k"
+accion = "Ir a la ventana de abajo / de arriba"
+claves = ["panel", "split", "foco", "saltar", "cambiar de ventana", "terminal"]
+nvim   = ["<C-j>", "<C-k>"]
+desc   = ["Go to Lower Window", "Go to Upper Window"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "<leader> e"
+accion = "Abrir o cerrar el explorador de archivos"
+claves = ["barra", "lateral", "sidebar", "árbol", "ocultar", "mostrar", "carpetas", "panel", "tree"]
+nvim   = ["<leader>e"]
+desc   = ["Explorer Snacks (root dir)"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + /"
+accion = "Abrir u ocultar la terminal flotante"
+claves = ["consola", "shell", "mostrar", "cerrar", "línea de comandos"]
+nvim   = ["<C-/>"]
+desc   = ["Terminal (Root Dir)"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "ss / sv"
+accion = "Dividir la ventana en horizontal / vertical"
+claves = ["split", "partir", "panel", "dos ventanas", "lado a lado", "separar"]
+propio = true
+nvim   = ["ss", "sv"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "<leader> - / <leader> |"
+accion = "Dividir la ventana abajo / a la derecha (LazyVim)"
+claves = ["split", "partir", "panel", "horizontal", "vertical", "separar"]
+nvim   = ["<leader>-", "<leader>|"]
+desc   = ["Split Window Below", "Split Window Right"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "<leader> wd"
+accion = "Cerrar la ventana actual"
+claves = ["split", "panel", "quitar", "eliminar"]
+nvim   = ["<leader>wd"]
+desc   = ["Delete Window"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + flechas"
+accion = "Cambiar el tamaño de la ventana"
+claves = ["redimensionar", "ancho", "alto", "agrandar", "achicar", "resize", "split"]
+nvim   = ["<C-Up>", "<C-Down>", "<C-Left>", "<C-Right>"]
+desc   = ["Increase Window Height", "Decrease Window Height", "Decrease Window Width", "Increase Window Width"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "<leader> wm"
+accion = "Ampliar la ventana actual a pantalla completa (y volver)"
+claves = ["zoom", "maximizar", "agrandar", "split"]
+nvim   = ["<leader>wm"]
+desc   = ["Toggle Zoom Mode"]
+
+[[atajo]]
+grupo  = "Moverte entre ventanas"
+teclas = "Ctrl + w  Espacio"
+accion = "Modo ventana: encadena teclas de ventana (h, j, k, l, s, v…) sin repetir Ctrl + w"
+claves = ["ventanas", "split", "panel", "redimensionar", "hydra"]
+nvim   = ["<C-w><Space>"]
+desc   = ["Window Hydra Mode (which-key)"]
+
+
+# ──────── Archivos y búsqueda ────────
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> <leader>"
+accion = "Buscar archivo por nombre"
+claves = ["abrir", "encontrar", "fichero", "find", "picker"]
+nvim   = ["<leader><space>"]
+desc   = ["Find Files (Root Dir)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> /"
+accion = "Buscar texto en todo el proyecto"
+claves = ["grep", "encontrar", "palabra", "global", "contenido"]
+nvim   = ["<leader>/"]
+desc   = ["Grep (Root Dir)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> ,"
+accion = "Ver los archivos abiertos (buffers)"
+claves = ["lista", "cambiar de archivo", "abiertos"]
+nvim   = ["<leader>,"]
+desc   = ["Buffers"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fr"
+accion = "Archivos recientes"
+claves = ["últimos", "historial", "abrir", "anteriores"]
+nvim   = ["<leader>fr"]
+desc   = ["Recent"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "Shift + h / Shift + l"
+accion = "Archivo abierto anterior / siguiente"
+claves = ["buffer", "cambiar de archivo", "H", "L", "izquierda", "derecha"]
+nvim   = ["H", "L"]
+desc   = ["Prev Buffer", "Next Buffer"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> bd"
+accion = "Cerrar el archivo actual"
+claves = ["buffer", "quitar", "eliminar"]
+nvim   = ["<leader>bd"]
+desc   = ["Delete Buffer"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> bo"
+accion = "Cerrar los demás archivos abiertos"
+claves = ["buffers", "otros", "limpiar", "solo este"]
+nvim   = ["<leader>bo"]
+desc   = ["Delete Other Buffers"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fn"
+accion = "Archivo nuevo"
+claves = ["crear", "fichero", "vacío", "buffer"]
+nvim   = ["<leader>fn"]
+desc   = ["New File"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> sk"
+accion = "Buscar entre todos los atajos de Neovim"
+claves = ["keymaps", "teclas", "mapeos", "ayuda", "lista de atajos"]
+nvim   = ["<leader>sk"]
+desc   = ["Keymaps"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> sh"
+accion = "Buscar en la ayuda de Neovim"
+claves = ["help", "documentación", "manual"]
+nvim   = ["<leader>sh"]
+desc   = ["Help Pages"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fF"
+accion = "Buscar archivo por nombre en la carpeta actual (no en la raíz del proyecto)"
+claves = ["abrir archivo", "cwd", "directorio", "carpeta"]
+nvim   = ["<leader>fF"]
+desc   = ["Find Files (cwd)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fg"
+accion = "Buscar entre los archivos que sigue Git"
+claves = ["abrir archivo", "git files", "repositorio"]
+nvim   = ["<leader>fg"]
+desc   = ["Find Files (git-files)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fR"
+accion = "Archivos recientes de la carpeta actual"
+claves = ["recientes", "historial", "últimos", "cwd"]
+nvim   = ["<leader>fR"]
+desc   = ["Recent (cwd)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fb / <leader> fB"
+accion = "Ver los archivos abiertos (buffers) / también los ocultos"
+claves = ["buffers", "abiertos", "lista", "todos"]
+nvim   = ["<leader>fb", "<leader>fB"]
+desc   = ["Buffers", "Buffers (all)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fc"
+accion = "Buscar un archivo de tu configuración de Neovim"
+claves = ["config", "configuración", "ajustes", "nvim", "lua"]
+nvim   = ["<leader>fc"]
+desc   = ["Find Config File"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> fp"
+accion = "Abrir otro proyecto"
+claves = ["proyectos", "cambiar de proyecto", "carpeta", "workspace"]
+nvim   = ["<leader>fp"]
+desc   = ["Projects"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> E"
+accion = "Abrir el explorador en la carpeta actual (en vez de la raíz del proyecto)"
+claves = ["explorador", "barra lateral", "árbol", "cwd", "carpeta"]
+nvim   = ["<leader>E"]
+desc   = ["Explorer Snacks (cwd)"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> bb  ó  <leader> `"
+accion = "Volver al archivo anterior (alterna entre los dos últimos)"
+claves = ["alternar", "último", "buffer", "volver", "cambiar de archivo"]
+nvim   = ["<leader>bb", "<leader>`"]
+desc   = ["Switch to Other Buffer", "Switch to Other Buffer"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> bD"
+accion = "Cerrar el archivo actual y también su ventana"
+claves = ["buffer", "cerrar", "ventana", "split"]
+nvim   = ["<leader>bD"]
+desc   = ["Delete Buffer and Window"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> bi"
+accion = "Cerrar los archivos abiertos que no se ven en ninguna ventana"
+claves = ["buffers", "limpiar", "invisibles", "cerrar"]
+nvim   = ["<leader>bi"]
+desc   = ["Delete Invisible Buffers"]
+
+[[atajo]]
+grupo  = "Archivos y búsqueda"
+teclas = "<leader> ?"
+accion = "Ver los atajos que funcionan en el archivo actual"
+claves = ["ayuda", "teclas", "which-key", "atajos del archivo"]
+nvim   = ["<leader>?"]
+desc   = ["Buffer Keymaps (which-key)"]
+
+
+# ──────── Dentro del buscador ────────
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + j / Ctrl + k (en el buscador)"
+accion = "Bajar / subir por los resultados (también Ctrl + n / Ctrl + p y las flechas)"
+claves = ["mover", "siguiente", "anterior", "resultados", "lista", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Enter (en el buscador)"
+accion = "Abrir el resultado elegido"
+claves = ["abrir", "confirmar", "elegir", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + v / Ctrl + s (en el buscador)"
+accion = "Abrir el resultado en una ventana a la derecha / abajo"
+claves = ["split", "vertical", "horizontal", "dividir", "abrir al lado", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + t (en el buscador)"
+accion = "Abrir el resultado en una pestaña nueva"
+claves = ["tab", "pestaña", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Shift + Enter (en el buscador)"
+accion = "Elegir en qué ventana abrir el resultado"
+claves = ["ventana", "elegir ventana", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Tab / Shift + Tab (en el buscador)"
+accion = "Marcar el resultado y bajar / subir, para abrir o enviar varios a la vez"
+claves = ["seleccionar", "varios", "marcar", "selección múltiple", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + a (en el buscador)"
+accion = "Marcar todos los resultados"
+claves = ["seleccionar todo", "todos", "marcar", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + q (en el buscador)"
+accion = "Enviar los resultados (o los marcados) a la lista quickfix"
+claves = ["quickfix", "enviar", "lista", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + t (en el buscador)"
+accion = "Abrir los resultados en el panel de Trouble"
+claves = ["trouble", "panel", "lista", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + h / Alt + i (en el buscador)"
+accion = "Incluir u ocultar los archivos ocultos / los ignorados por Git"
+claves = ["ocultos", "ignorados", "gitignore", "node_modules", "dotfiles", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + c (en el buscador)"
+accion = "Cambiar entre buscar en la raíz del proyecto y en la carpeta actual"
+claves = ["cwd", "raíz", "carpeta", "proyecto", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + r (en el buscador)"
+accion = "Activar o desactivar las expresiones regulares al buscar texto"
+claves = ["regex", "expresión regular", "literal", "grep", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + g (en el buscador)"
+accion = "Cambiar entre buscar en vivo y filtrar los resultados que ya hay"
+claves = ["live", "en vivo", "filtrar", "grep", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + p / Alt + m (en el buscador)"
+accion = "Mostrar u ocultar la vista previa / maximizar el buscador"
+claves = ["preview", "vista previa", "maximizar", "pantalla completa", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + f / Ctrl + b (en el buscador)"
+accion = "Desplazar la vista previa hacia abajo / hacia arriba"
+claves = ["scroll", "preview", "vista previa", "bajar", "subir", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + d / Ctrl + u (en el buscador)"
+accion = "Bajar / subir media página de resultados"
+claves = ["scroll", "página", "resultados", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + flecha arriba / abajo (en el buscador)"
+accion = "Recuperar las búsquedas anteriores"
+claves = ["historial", "anterior", "búsquedas", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + w (en el buscador)"
+accion = "Pasar entre el cuadro de texto, la lista y la vista previa"
+claves = ["foco", "cambiar", "ventana", "lista", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Alt + s (en el buscador)"
+accion = "Saltar a un resultado con las etiquetas de flash"
+claves = ["flash", "saltar", "etiquetas", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + r  Ctrl + w / Ctrl + r  % (en el buscador)"
+accion = "Escribir en la búsqueda la palabra bajo el cursor / el nombre del archivo"
+claves = ["palabra", "insertar", "pegar", "cursor", "nombre de archivo", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "Ctrl + c  ó  Esc (en el buscador)"
+accion = "Cerrar el buscador (si Esc solo cambia a modo normal, púlsalo otra vez)"
+claves = ["cerrar", "salir", "cancelar", "picker"]
+
+[[atajo]]
+grupo  = "Dentro del buscador"
+teclas = "? (en el buscador, en modo normal)"
+accion = "Ver todas las teclas del buscador"
+claves = ["ayuda", "teclas", "atajos", "picker"]
+
+
+# ──────── Dentro del explorador ────────
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "a (en el explorador)"
+accion = "Crear un archivo o carpeta (si el nombre acaba en /, es carpeta)"
+claves = ["nuevo", "crear", "añadir", "directorio", "carpeta nueva", "archivo nuevo"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "r (en el explorador)"
+accion = "Renombrar el archivo o carpeta"
+claves = ["renombrar", "cambiar nombre"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "d (en el explorador)"
+accion = "Borrar el archivo o carpeta (pide confirmación y lo manda a la papelera)"
+claves = ["eliminar", "borrar", "papelera", "quitar"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "c (en el explorador)"
+accion = "Copiar el archivo con otro nombre, o copiar aquí los seleccionados"
+claves = ["copiar", "duplicar"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "m (en el explorador)"
+accion = "Mover aquí los archivos seleccionados (sin selección, renombra)"
+claves = ["mover", "trasladar", "cambiar de carpeta"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "Tab (en el explorador)"
+accion = "Seleccionar varios archivos, para copiarlos, moverlos o borrarlos juntos"
+claves = ["selección múltiple", "marcar", "varios"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "y / p (en el explorador)"
+accion = "Copiar los archivos seleccionados / pegarlos en la carpeta actual"
+claves = ["copiar", "pegar", "portapapeles", "yank"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "o (en el explorador)"
+accion = "Abrir con la aplicación del sistema (Finder, navegador…)"
+claves = ["abrir fuera", "sistema", "finder", "programa"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "l / h (en el explorador)"
+accion = "Abrir el archivo o la carpeta / cerrar la carpeta"
+claves = ["expandir", "plegar", "carpeta", "abrir"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "Retroceso (en el explorador)"
+accion = "Subir a la carpeta de arriba"
+claves = ["padre", "subir", "carpeta", "backspace", "atrás"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = ". (en el explorador)"
+accion = "Tomar la carpeta del cursor como raíz del explorador"
+claves = ["raíz", "foco", "entrar", "carpeta"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "Z (en el explorador)"
+accion = "Cerrar todas las carpetas abiertas"
+claves = ["plegar todo", "colapsar", "cerrar carpetas"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "H (en el explorador)"
+accion = "Mostrar u ocultar los archivos ocultos (los que empiezan por punto)"
+claves = ["ocultos", "dotfiles", "punto", ".env", "gitignore"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "I (en el explorador)"
+accion = "Mostrar u ocultar los archivos ignorados por Git (node_modules, dist…)"
+claves = ["ignorados", "gitignore", "node_modules", "dist"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "P (en el explorador)"
+accion = "Mostrar u ocultar la vista previa del archivo"
+claves = ["preview", "previsualizar", "vista previa"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "]g / [g (en el explorador)"
+accion = "Archivo con cambios de Git siguiente / anterior"
+claves = ["git", "modificados", "cambios", "saltar"]
+
+[[atajo]]
+grupo  = "Dentro del explorador"
+teclas = "<leader> / (en el explorador)"
+accion = "Buscar texto dentro de la carpeta del cursor"
+claves = ["grep", "buscar texto", "carpeta"]
+
+
+# ──────── Guardar y salir ────────
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = "<leader> w"
+accion = "Guardar"
+claves = ["salvar", "escribir", "save", "grabar", "archivo"]
+propio = true
+nvim   = ["<leader>w"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = "<leader> q"
+accion = "Cerrar la ventana"
+claves = ["salir", "quit", "quitar"]
+propio = true
+nvim   = ["<leader>q"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = "<leader> Q"
+accion = "Salir de Neovim"
+claves = ["cerrar todo", "quit", "terminar", "apagar"]
+propio = true
+nvim   = ["<leader>Q"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = "Ctrl + s"
+accion = "Guardar (LazyVim; también funciona mientras escribes)"
+claves = ["salvar", "escribir", "save", "grabar"]
+nvim   = ["<C-s>"]
+desc   = ["Save File"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = ":w / :q / :wq"
+accion = "Guardar / salir / guardar y salir (órdenes de Vim)"
+claves = ["salvar", "cerrar", "escribir", "comando", "quit"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = ":q!"
+accion = "Salir sin guardar los cambios"
+claves = ["descartar", "forzar", "cerrar", "perder cambios", "quit"]
+
+[[atajo]]
+grupo  = "Guardar y salir"
+teclas = "<leader> qq"
+accion = "Salir de Neovim cerrando todo (LazyVim)"
+claves = ["salir", "cerrar todo", "quit", "terminar"]
+nvim   = ["<leader>qq"]
+desc   = ["Quit All"]
+
+
+# ──────── Pestañas ────────
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "te"
+accion = "Nueva pestaña (escribe el nombre del archivo y pulsa Enter)"
+claves = ["tab", "abrir", "crear", "tabedit"]
+propio = true
+nvim   = ["te"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "Tab / Shift + Tab"
+accion = "Pestaña siguiente / anterior"
+claves = ["tab", "cambiar", "moverse", "otra"]
+propio = true
+nvim   = ["<Tab>", "<S-Tab>"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "tw"
+accion = "Cerrar pestaña"
+claves = ["tab", "quitar", "tabclose"]
+propio = true
+nvim   = ["tw"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "<leader> Tab Tab"
+accion = "Nueva pestaña (LazyVim)"
+claves = ["tab", "nueva", "abrir pestaña"]
+nvim   = ["<leader><Tab><Tab>"]
+desc   = ["New Tab"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "<leader> Tab d"
+accion = "Cerrar la pestaña (LazyVim)"
+claves = ["tab", "cerrar"]
+nvim   = ["<leader><Tab>d"]
+desc   = ["Close Tab"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "<leader> Tab o"
+accion = "Cerrar las demás pestañas"
+claves = ["tab", "cerrar", "otras", "dejar solo esta"]
+nvim   = ["<leader><Tab>o"]
+desc   = ["Close Other Tabs"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "<leader> Tab ] / <leader> Tab ["
+accion = "Pestaña siguiente / anterior (LazyVim)"
+claves = ["tab", "cambiar", "siguiente", "anterior"]
+nvim   = ["<leader><Tab>]", "<leader><Tab>["]
+desc   = ["Next Tab", "Previous Tab"]
+
+[[atajo]]
+grupo  = "Pestañas"
+teclas = "<leader> Tab f / <leader> Tab l"
+accion = "Ir a la primera / a la última pestaña"
+claves = ["tab", "primera", "última"]
+nvim   = ["<leader><Tab>f", "<leader><Tab>l"]
+desc   = ["First Tab", "Last Tab"]
+
+
+# ──────── Barra de pestañas y de estado ────────
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = ":set laststatus=3"
+accion = "Mostrar la barra de estado de abajo (lualine) hasta que cierres Neovim"
+claves = ["barra inferior", "barra de estado", "statusline", "lualine", "mostrar", "abajo", "modo"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = ":set laststatus=0"
+accion = "Ocultar la barra de estado de abajo, como la tienes en tu configuración"
+claves = ["barra inferior", "barra de estado", "statusline", "lualine", "ocultar", "abajo"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "<leader> uA"
+accion = "Mostrar u ocultar la barra de pestañas de archivos (arriba)"
+claves = ["bufferline", "barra superior", "tabline", "pestañas", "ocultar", "mostrar"]
+nvim   = ["<leader>uA"]
+desc   = ["Toggle Tabline"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "<leader> bp"
+accion = "Fijar o soltar el archivo en la barra de pestañas"
+claves = ["pin", "anclar", "fijar", "bufferline", "pestaña"]
+nvim   = ["<leader>bp"]
+desc   = ["Toggle Pin"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "<leader> bP"
+accion = "Cerrar todos los archivos que no están fijados"
+claves = ["pin", "limpiar", "bufferline", "pestañas", "cerrar"]
+nvim   = ["<leader>bP"]
+desc   = ["Delete Non-Pinned Buffers"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "<leader> bl / <leader> br"
+accion = "Cerrar los archivos de la izquierda / de la derecha en la barra de pestañas"
+claves = ["bufferline", "cerrar", "izquierda", "derecha"]
+nvim   = ["<leader>bl", "<leader>br"]
+desc   = ["Delete Buffers to the Left", "Delete Buffers to the Right"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "[B / ]B"
+accion = "Mover el archivo a la izquierda / a la derecha en la barra de pestañas"
+claves = ["bufferline", "ordenar", "mover", "reordenar"]
+nvim   = ["[B", "]B"]
+desc   = ["Move buffer prev", "Move buffer next"]
+
+[[atajo]]
+grupo  = "Barra de pestañas y de estado"
+teclas = "<leader> bj"
+accion = "Elegir un archivo de la barra de pestañas por su letra"
+claves = ["bufferline", "saltar", "pick", "elegir"]
+nvim   = ["<leader>bj"]
+desc   = ["Pick Buffer"]
+
+
+# ──────── Código (LSP) ────────
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gd"
+accion = "Ir a la definición"
+claves = ["saltar", "función", "declaración", "dónde está definido", "implementación"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gr"
+accion = "Ver dónde se usa"
+claves = ["referencias", "usos", "llamadas", "quién lo usa"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "K"
+accion = "Ver documentación o tipo"
+claves = ["ayuda", "hover", "firma", "información", "doc"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> ca"
+accion = "Acciones de código (arreglos rápidos)"
+claves = ["quick fix", "corregir", "importar", "bombilla", "sugerencias"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cr"
+accion = "Renombrar en todo el proyecto"
+claves = ["rename", "cambiar nombre", "variable", "refactor"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cf"
+accion = "Formatear el archivo"
+claves = ["format", "ordenar", "prettier", "indentar", "arreglar formato"]
+nvim   = ["<leader>cf"]
+desc   = ["Format"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "]d / [d"
+accion = "Error o advertencia siguiente / anterior"
+claves = ["diagnóstico", "warning", "fallo", "problema", "saltar"]
+nvim   = ["]d", "[d"]
+desc   = ["Next Diagnostic", "Prev Diagnostic"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cd"
+accion = "Ver el error de la línea actual"
+claves = ["diagnóstico", "mensaje", "advertencia", "warning", "detalle"]
+nvim   = ["<leader>cd"]
+desc   = ["Line Diagnostics"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gcc"
+accion = "Comentar o descomentar la línea"
+claves = ["comentario", "comment", "desactivar línea"]
+nvim   = ["gcc"]
+desc   = ["Toggle comment line"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gc (en visual)"
+accion = "Comentar o descomentar lo seleccionado"
+claves = ["comentario", "comment", "bloque", "varias líneas"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gI"
+accion = "Ir a la implementación"
+claves = ["implementación", "lsp", "saltar", "interfaz"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gy"
+accion = "Ir a la definición del tipo"
+claves = ["tipo", "type", "lsp", "saltar"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gD"
+accion = "Ir a la declaración (en TypeScript, al código fuente)"
+claves = ["declaración", "lsp", "saltar", "source"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "gK  /  Ctrl + k (escribiendo)"
+accion = "Ver los parámetros de la función"
+claves = ["firma", "signature", "argumentos", "parámetros", "ayuda"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "]] / [["
+accion = "Siguiente / anterior uso del nombre bajo el cursor"
+claves = ["referencia", "ocurrencia", "saltar", "mismo nombre", "variable"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "]e / [e"
+accion = "Error siguiente / anterior (solo errores, sin advertencias)"
+claves = ["diagnóstico", "fallo", "saltar"]
+nvim   = ["]e", "[e"]
+desc   = ["Next Error", "Prev Error"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "]w / [w"
+accion = "Advertencia siguiente / anterior"
+claves = ["warning", "aviso", "diagnóstico", "saltar"]
+nvim   = ["]w", "[w"]
+desc   = ["Next Warning", "Prev Warning"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> co"
+accion = "Organizar los imports"
+claves = ["imports", "importaciones", "ordenar", "limpiar"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cR"
+accion = "Renombrar el archivo y actualizar los imports que lo usan"
+claves = ["renombrar archivo", "mover", "imports"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cA"
+accion = "Acciones de todo el archivo (source actions)"
+claves = ["source action", "arreglos", "archivo"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cl"
+accion = "Ver los servidores LSP conectados"
+claves = ["lsp info", "servidor", "lenguaje", "estado"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cs"
+accion = "Panel con los símbolos del archivo (funciones, clases…)"
+claves = ["símbolos", "outline", "esquema", "funciones", "trouble"]
+nvim   = ["<leader>cs"]
+desc   = ["Symbols (Trouble)"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cS"
+accion = "Panel con las referencias y definiciones del símbolo"
+claves = ["referencias", "usos", "definiciones", "trouble"]
+nvim   = ["<leader>cS"]
+desc   = ["LSP references/definitions/... (Trouble)"]
+
+[[atajo]]
+grupo  = "Código (LSP)"
+teclas = "<leader> cF"
+accion = "Formatear el código incrustado (CSS o SQL dentro de otro archivo)"
+claves = ["formatear", "injected", "incrustado", "embebido"]
+nvim   = ["<leader>cF"]
+desc   = ["Format Injected Langs"]
+
+
+# ──────── TypeScript y Python ────────
+
+[[atajo]]
+grupo  = "TypeScript y Python"
+teclas = "gR"
+accion = "Ver qué archivos usan el archivo actual (TypeScript)"
+claves = ["referencias", "imports", "typescript", "quién lo usa"]
+
+[[atajo]]
+grupo  = "TypeScript y Python"
+teclas = "<leader> cM"
+accion = "Añadir los imports que faltan (TypeScript)"
+claves = ["imports", "faltan", "importar", "typescript"]
+
+[[atajo]]
+grupo  = "TypeScript y Python"
+teclas = "<leader> cD"
+accion = "Arreglar todos los errores que tengan arreglo automático (TypeScript)"
+claves = ["fix all", "diagnósticos", "arreglar", "typescript"]
+
+[[atajo]]
+grupo  = "TypeScript y Python"
+teclas = "<leader> cV"
+accion = "Elegir la versión de TypeScript del proyecto"
+claves = ["versión", "typescript", "workspace", "tsc"]
+
+[[atajo]]
+grupo  = "TypeScript y Python"
+teclas = "<leader> cv"
+accion = "Elegir el entorno virtual de Python"
+claves = ["venv", "virtualenv", "entorno", "python", "conda"]
+
+
+# ──────── Tareas y errores ────────
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> st"
+accion = "Lista de comentarios TODO/FIX del proyecto"
+claves = ["pendientes", "tareas", "fixme", "notas"]
+nvim   = ["<leader>st"]
+desc   = ["Todo"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> xx"
+accion = "Lista de errores del proyecto"
+claves = ["diagnósticos", "problemas", "trouble", "advertencias", "warnings"]
+nvim   = ["<leader>xx"]
+desc   = ["Diagnostics (Trouble)"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> sT"
+accion = "Buscar entre los comentarios TODO, FIX y FIXME"
+claves = ["todo", "fixme", "pendientes", "tareas"]
+nvim   = ["<leader>sT"]
+desc   = ["Todo/Fix/Fixme"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> xt / <leader> xT"
+accion = "Panel con los TODO del proyecto / solo TODO, FIX y FIXME"
+claves = ["trouble", "tareas", "pendientes", "todo"]
+nvim   = ["<leader>xt", "<leader>xT"]
+desc   = ["Todo (Trouble)", "Todo/Fix/Fixme (Trouble)"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> xX"
+accion = "Panel con los errores del archivo actual"
+claves = ["trouble", "diagnósticos", "errores", "archivo"]
+nvim   = ["<leader>xX"]
+desc   = ["Buffer Diagnostics (Trouble)"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> xq / <leader> xl"
+accion = "Abrir la lista quickfix / la lista de ubicaciones"
+claves = ["quickfix", "location list", "lista"]
+nvim   = ["<leader>xq", "<leader>xl"]
+desc   = ["Quickfix List", "Location List"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "<leader> xQ / <leader> xL"
+accion = "Abrir la lista quickfix / la de ubicaciones en el panel de Trouble"
+claves = ["quickfix", "location list", "trouble"]
+nvim   = ["<leader>xQ", "<leader>xL"]
+desc   = ["Quickfix List (Trouble)", "Location List (Trouble)"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "]t / [t"
+accion = "Comentario TODO siguiente / anterior"
+claves = ["todo", "fixme", "saltar", "tareas"]
+nvim   = ["]t", "[t"]
+desc   = ["Next Todo Comment", "Previous Todo Comment"]
+
+[[atajo]]
+grupo  = "Tareas y errores"
+teclas = "]q / [q"
+accion = "Elemento siguiente / anterior de la lista (Trouble o quickfix)"
+claves = ["quickfix", "trouble", "lista", "saltar"]
+nvim   = ["]q", "[q"]
+desc   = ["Next Trouble/Quickfix Item", "Previous Trouble/Quickfix Item"]
+
+
+# ──────── Git y GitHub ────────
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gg"
+accion = "Abrir lazygit"
+claves = ["git", "commit", "push", "ramas", "control de versiones", "cambios"]
+nvim   = ["<leader>gg"]
+desc   = ["Lazygit (Root Dir)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gG"
+accion = "Abrir lazygit en la carpeta actual"
+claves = ["lazygit", "git", "cwd"]
+nvim   = ["<leader>gG"]
+desc   = ["Lazygit (cwd)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gs"
+accion = "Ver los cambios sin confirmar (git status)"
+claves = ["status", "estado", "cambios", "modificados", "commit"]
+nvim   = ["<leader>gs"]
+desc   = ["Git Status"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gS"
+accion = "Ver los cambios guardados aparte (git stash)"
+claves = ["stash", "guardados", "aparcar"]
+nvim   = ["<leader>gS"]
+desc   = ["Git Stash"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gl / <leader> gL"
+accion = "Historial de commits del proyecto / de la carpeta actual"
+claves = ["log", "historial", "commits"]
+nvim   = ["<leader>gl", "<leader>gL"]
+desc   = ["Git Log", "Git Log (cwd)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gf"
+accion = "Historial de commits del archivo actual"
+claves = ["log", "historial", "archivo", "commits"]
+nvim   = ["<leader>gf"]
+desc   = ["Git Current File History"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gb"
+accion = "Ver quién cambió la línea y en qué commit (blame)"
+claves = ["blame", "autor", "quién", "culpa"]
+nvim   = ["<leader>gb"]
+desc   = ["Git Blame Line"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gd / <leader> gD"
+accion = "Ver los cambios por bloques / comparados con origin"
+claves = ["diff", "diferencias", "hunks", "remoto", "origin"]
+nvim   = ["<leader>gd", "<leader>gD"]
+desc   = ["Git Diff (hunks)", "Git Diff (origin)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gi / <leader> gI"
+accion = "Issues de GitHub abiertos / todos"
+claves = ["github", "issues", "incidencias", "tickets", "bugs", "gh"]
+nvim   = ["<leader>gi", "<leader>gI"]
+desc   = ["GitHub Issues (open)", "GitHub Issues (all)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gp / <leader> gP"
+accion = "Pull requests de GitHub abiertos / todos"
+claves = ["github", "pull request", "pr", "revisión", "merge", "gh"]
+nvim   = ["<leader>gp", "<leader>gP"]
+desc   = ["GitHub Pull Requests (open)", "GitHub Pull Requests (all)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gB"
+accion = "Abrir el archivo o la selección en GitHub, en el navegador"
+claves = ["github", "navegador", "web", "browse", "enlace", "url"]
+nvim   = ["<leader>gB"]
+desc   = ["Git Browse (open)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> gY"
+accion = "Copiar el enlace de GitHub del archivo o la selección"
+claves = ["github", "enlace", "url", "copiar", "link", "compartir"]
+nvim   = ["<leader>gY"]
+desc   = ["Git Browse (copy)"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "]h / [h"
+accion = "Bloque de cambios siguiente / anterior"
+claves = ["hunk", "cambios", "git", "saltar", "diff"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "]H / [H"
+accion = "Último / primer bloque de cambios"
+claves = ["hunk", "cambios", "git", "saltar"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghs / <leader> ghr"
+accion = "Preparar (stage) / descartar el bloque de cambios"
+claves = ["stage", "reset", "hunk", "git add", "descartar", "deshacer cambios"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghS / <leader> ghR"
+accion = "Preparar (stage) / descartar todos los cambios del archivo"
+claves = ["stage", "reset", "git add", "archivo", "descartar"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghu"
+accion = "Deshacer el último stage de un bloque"
+claves = ["unstage", "hunk", "git"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghp"
+accion = "Ver el bloque de cambios en el propio archivo"
+claves = ["preview", "hunk", "diff", "previsualizar"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghb / <leader> ghB"
+accion = "Blame completo de la línea / blame de todo el archivo"
+claves = ["blame", "autor", "quién"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "<leader> ghd / <leader> ghD"
+accion = "Comparar el archivo con Git (diff) / con el commit anterior"
+claves = ["diff", "comparar", "diferencias"]
+
+[[atajo]]
+grupo  = "Git y GitHub"
+teclas = "ih (tras d, y, c o v)"
+accion = "Seleccionar el bloque de cambios, por ejemplo «vih» o «dih»"
+claves = ["hunk", "objeto de texto", "seleccionar", "git"]
+
+
+# ──────── Dentro de las listas de GitHub ────────
+
+[[atajo]]
+grupo  = "Dentro de las listas de GitHub"
+teclas = "Enter (en una lista de GitHub)"
+accion = "Menú de acciones: comentar, ver el diff, hacer checkout, cerrar, merge, revisar…"
+claves = ["github", "acciones", "issue", "pull request", "pr", "comentar", "merge", "checkout"]
+
+[[atajo]]
+grupo  = "Dentro de las listas de GitHub"
+teclas = "Alt + b (en una lista de GitHub)"
+accion = "Abrir el issue o pull request en el navegador"
+claves = ["github", "navegador", "web", "issue", "pr"]
+
+[[atajo]]
+grupo  = "Dentro de las listas de GitHub"
+teclas = "Ctrl + y (en una lista de GitHub)"
+accion = "Copiar el enlace del issue o pull request"
+claves = ["github", "copiar", "enlace", "url", "issue", "pr"]
+
+[[atajo]]
+grupo  = "Dentro de las listas de GitHub"
+teclas = "a (en el diff de un pull request)"
+accion = "Comentar las líneas seleccionadas del diff"
+claves = ["github", "comentar", "revisión", "review", "pr"]
+
+
+# ──────── IA: Claude Code y Copilot ────────
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> ac"
+accion = "Abrir o cerrar Claude Code"
+claves = ["claude", "ia", "asistente", "chat", "panel", "ai"]
+nvim   = ["<leader>ac"]
+desc   = ["Toggle Claude"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> aa"
+accion = "Aceptar el diff de Claude Code"
+claves = ["claude", "ia", "cambios", "aprobar", "confirmar", "sí"]
+nvim   = ["<leader>aa"]
+desc   = ["Accept diff"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> ad"
+accion = "Rechazar el diff de Claude Code"
+claves = ["claude", "ia", "cambios", "descartar", "denegar", "no"]
+nvim   = ["<leader>ad"]
+desc   = ["Deny diff"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> af"
+accion = "Enfocar el panel de Claude Code"
+claves = ["claude", "ia", "ir", "saltar", "foco", "chat"]
+nvim   = ["<leader>af"]
+desc   = ["Focus Claude"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> ab"
+accion = "Añadir el archivo actual al contexto de Claude Code"
+claves = ["claude", "ia", "buffer", "agregar", "enviar archivo"]
+nvim   = ["<leader>ab"]
+desc   = ["Add current buffer"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> as"
+accion = "Enviar la selección a Claude Code (en el explorador: añadir el archivo)"
+claves = ["claude", "ia", "visual", "mandar", "texto seleccionado", "contexto"]
+nvim   = ["<leader>as"]
+desc   = ["Send to Claude"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "<leader> ar / <leader> aC"
+accion = "Retomar una conversación de Claude Code / continuar la última"
+claves = ["claude", "resume", "continue", "conversación", "historial"]
+nvim   = ["<leader>ar", "<leader>aC"]
+desc   = ["Resume Claude", "Continue Claude"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "Enter  ó  Ctrl + y (escribiendo)"
+accion = "Aceptar la sugerencia del autocompletado (también las de Copilot)"
+claves = ["copilot", "autocompletado", "sugerencia", "aceptar", "ia"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = "Ctrl + Espacio / Ctrl + e (escribiendo)"
+accion = "Abrir / cerrar el menú de autocompletado"
+claves = ["autocompletado", "sugerencias", "menú", "copilot"]
+
+[[atajo]]
+grupo  = "IA: Claude Code y Copilot"
+teclas = ":Copilot disable / :Copilot enable"
+accion = "Apagar / encender Copilot"
+claves = ["copilot", "desactivar", "activar", "ia", "sugerencias"]
+
+
+# ──────── Edición ────────
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "Ctrl + a"
+accion = "Seleccionar todo"
+claves = ["todo el archivo", "marcar", "select all", "entero"]
+propio = true
+nvim   = ["<C-a>"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "x"
+accion = "Borrar un carácter sin guardarlo en el portapapeles"
+claves = ["eliminar", "letra", "suprimir", "quitar"]
+propio = true
+nvim   = ["x"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "Alt + j / Alt + k"
+accion = "Mover la línea abajo / arriba"
+claves = ["desplazar", "subir", "bajar", "reordenar", "cambiar de sitio"]
+nvim   = ["<A-j>", "<A-k>"]
+desc   = ["Move Down", "Move Up"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "s"
+accion = "Saltar a cualquier parte de la pantalla (flash)"
+claves = ["ir", "buscar en pantalla", "salto rápido", "moverse", "jump"]
+nvim   = ["s"]
+desc   = ["Flash"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = ">> / <<"
+accion = "Aumentar / reducir la sangría de la línea"
+claves = ["indentar", "tabular", "sangrado", "tabulación", "mover a la derecha", "izquierda"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "J"
+accion = "Unir la línea de abajo con la actual"
+claves = ["juntar", "join", "pegar líneas", "una sola línea"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "r + carácter"
+accion = "Reemplazar el carácter bajo el cursor"
+claves = ["cambiar letra", "sustituir", "sobrescribir"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "~"
+accion = "Cambiar entre mayúscula y minúscula"
+claves = ["mayúsculas", "minúsculas", "caja", "case"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "<leader> uw"
+accion = "Activar o desactivar el ajuste de línea"
+claves = ["wrap", "líneas largas", "partir línea", "salto de línea visual"]
+nvim   = ["<leader>uw"]
+desc   = ["Toggle Wrap"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "gco / gcO"
+accion = "Añadir un comentario debajo / encima"
+claves = ["comentario", "comentar", "nueva línea"]
+nvim   = ["gco", "gcO"]
+desc   = ["Add Comment Below", "Add Comment Above"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "] Espacio / [ Espacio"
+accion = "Añadir una línea vacía debajo / encima sin moverte"
+claves = ["línea en blanco", "insertar línea", "vacía"]
+nvim   = ["]<Space>", "[<Space>"]
+desc   = ["Add empty line below cursor", "Add empty line above cursor"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "Ctrl + Espacio"
+accion = "Seleccionar el bloque de código (repítelo para ampliar la selección)"
+claves = ["selección", "treesitter", "ampliar", "expandir"]
+nvim   = ["<C-Space>"]
+desc   = ["Treesitter Incremental Selection"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "S"
+accion = "Saltar y seleccionar un bloque de código (flash)"
+claves = ["flash", "treesitter", "seleccionar", "saltar"]
+nvim   = ["S"]
+desc   = ["Flash Treesitter"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "gx"
+accion = "Abrir el enlace o la ruta bajo el cursor"
+claves = ["url", "link", "navegador", "abrir"]
+nvim   = ["gx"]
+desc   = ["Opens filepath or URI under cursor with the system handler (file explorer, web browser, …)"]
+
+[[atajo]]
+grupo  = "Edición"
+teclas = "<leader> . / <leader> S"
+accion = "Abrir la libreta de notas rápidas (scratch) / elegir otra"
+claves = ["notas", "borrador", "scratch", "apuntes"]
+nvim   = ["<leader>.", "<leader>S"]
+desc   = ["Toggle Scratch Buffer", "Select Scratch Buffer"]
+
+
+# ──────── Buscar dentro de Neovim ────────
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sg / <leader> sG"
+accion = "Buscar texto en el proyecto / en la carpeta actual"
+claves = ["grep", "buscar texto", "cwd"]
+nvim   = ["<leader>sg", "<leader>sG"]
+desc   = ["Grep (Root Dir)", "Grep (cwd)"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sW"
+accion = "Buscar la palabra bajo el cursor (o la selección) en la carpeta actual"
+claves = ["palabra", "grep", "cwd", "selección"]
+nvim   = ["<leader>sW"]
+desc   = ["Visual selection or word (cwd)"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sb / <leader> sB"
+accion = "Buscar líneas en el archivo actual / en los archivos abiertos"
+claves = ["líneas", "buffer", "grep"]
+nvim   = ["<leader>sb", "<leader>sB"]
+desc   = ["Buffer Lines", "Grep Open Buffers"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sc  ó  <leader> :"
+accion = "Historial de órdenes (:)"
+claves = ["historial", "comandos", "órdenes"]
+nvim   = ["<leader>sc", "<leader>:"]
+desc   = ["Command History", "Command History"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sC"
+accion = "Buscar entre todas las órdenes de Neovim"
+claves = ["comandos", "órdenes", "ex"]
+nvim   = ["<leader>sC"]
+desc   = ["Commands"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sd / <leader> sD"
+accion = "Buscar entre los errores del proyecto / del archivo"
+claves = ["diagnósticos", "errores", "advertencias"]
+nvim   = ["<leader>sd", "<leader>sD"]
+desc   = ["Diagnostics", "Buffer Diagnostics"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sj / <leader> sm"
+accion = "Lista de saltos / de marcas"
+claves = ["jumps", "marks", "saltos", "marcas"]
+nvim   = ["<leader>sj", "<leader>sm"]
+desc   = ["Jumps", "Marks"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sq / <leader> sl"
+accion = "Buscar en la lista quickfix / en la de ubicaciones"
+claves = ["quickfix", "location list"]
+nvim   = ["<leader>sq", "<leader>sl"]
+desc   = ["Quickfix List", "Location List"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sR"
+accion = "Volver a abrir la última búsqueda"
+claves = ["reanudar", "resume", "última búsqueda", "repetir"]
+nvim   = ["<leader>sR"]
+desc   = ["Resume"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> s/"
+accion = "Historial de búsquedas (/)"
+claves = ["historial", "búsquedas"]
+nvim   = ["<leader>s/"]
+desc   = ["Search History"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> si"
+accion = "Buscar un icono para copiarlo"
+claves = ["iconos", "emoji", "símbolos"]
+nvim   = ["<leader>si"]
+desc   = ["Icons"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sM"
+accion = "Buscar en las páginas del manual (man)"
+claves = ["man", "manual", "terminal"]
+nvim   = ["<leader>sM"]
+desc   = ["Man Pages"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sp"
+accion = "Buscar la configuración de un plugin"
+claves = ["plugin", "spec", "configuración"]
+nvim   = ["<leader>sp"]
+desc   = ["Search for Plugin Spec"]
+
+[[atajo]]
+grupo  = "Buscar dentro de Neovim"
+teclas = "<leader> sa / <leader> sH"
+accion = "Buscar entre los autocomandos / los grupos de colores"
+claves = ["autocmd", "autocomandos", "highlight", "colores"]
+nvim   = ["<leader>sa", "<leader>sH"]
+desc   = ["Autocmds", "Highlights"]
+
+
+# ──────── Interfaz ────────
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ul / <leader> uL"
+accion = "Mostrar u ocultar los números de línea / los números relativos"
+claves = ["números", "relativos", "líneas", "gutter"]
+nvim   = ["<leader>ul", "<leader>uL"]
+desc   = ["Toggle Line Numbers", "Toggle Relative Number"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ud"
+accion = "Mostrar u ocultar los errores y advertencias"
+claves = ["diagnósticos", "errores", "silenciar", "advertencias"]
+nvim   = ["<leader>ud"]
+desc   = ["Toggle Diagnostics"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uh"
+accion = "Mostrar u ocultar las pistas de tipos en el código (inlay hints)"
+claves = ["inlay hints", "tipos", "pistas"]
+nvim   = ["<leader>uh"]
+desc   = ["Toggle Inlay Hints"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ug"
+accion = "Mostrar u ocultar las guías de sangría"
+claves = ["indentación", "guías", "líneas verticales"]
+nvim   = ["<leader>ug"]
+desc   = ["Toggle Indent Guides"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> us"
+accion = "Activar o desactivar el corrector ortográfico"
+claves = ["ortografía", "spell", "corrector"]
+nvim   = ["<leader>us"]
+desc   = ["Toggle Spelling"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uc"
+accion = "Ocultar o mostrar los símbolos de marcado (conceal)"
+claves = ["conceal", "markdown", "ocultar símbolos"]
+nvim   = ["<leader>uc"]
+desc   = ["Toggle Conceal Level"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ub"
+accion = "Cambiar entre fondo oscuro y claro"
+claves = ["tema", "claro", "oscuro", "background"]
+nvim   = ["<leader>ub"]
+desc   = ["Toggle Dark Background"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uC"
+accion = "Elegir el tema de colores"
+claves = ["colorscheme", "colores", "tema", "gruvbox"]
+nvim   = ["<leader>uC"]
+desc   = ["Colorschemes"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uz / <leader> uZ"
+accion = "Modo zen (solo el código) / ampliar la ventana"
+claves = ["zen", "concentración", "zoom", "pantalla completa"]
+nvim   = ["<leader>uz", "<leader>uZ"]
+desc   = ["Toggle Zen Mode", "Toggle Zoom Mode"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uD"
+accion = "Atenuar el código fuera del bloque actual"
+claves = ["dim", "atenuar", "foco"]
+nvim   = ["<leader>uD"]
+desc   = ["Toggle Dimming"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ua / <leader> uS"
+accion = "Activar o desactivar las animaciones / el desplazamiento suave"
+claves = ["animaciones", "scroll suave", "smooth"]
+nvim   = ["<leader>ua", "<leader>uS"]
+desc   = ["Toggle Animations", "Toggle Smooth Scroll"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> uf / <leader> uF"
+accion = "Activar o desactivar el formateo al guardar (en todos / en este archivo)"
+claves = ["formatear", "autoformat", "prettier", "guardar"]
+nvim   = ["<leader>uf", "<leader>uF"]
+desc   = ["Toggle Auto Format (Global)", "Toggle Auto Format (Buffer)"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> up"
+accion = "Activar o desactivar el cierre automático de paréntesis y comillas"
+claves = ["pares", "autopairs", "paréntesis", "comillas"]
+nvim   = ["<leader>up"]
+desc   = ["Toggle Mini Pairs"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> ur"
+accion = "Quitar el resaltado de la búsqueda y redibujar la pantalla"
+claves = ["resaltado", "hlsearch", "limpiar", "redibujar"]
+nvim   = ["<leader>ur"]
+desc   = ["Redraw / Clear hlsearch / Diff Update"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> un / <leader> n"
+accion = "Cerrar las notificaciones / ver el historial de notificaciones"
+claves = ["notificaciones", "mensajes", "avisos"]
+nvim   = ["<leader>un", "<leader>n"]
+desc   = ["Dismiss All Notifications", "Notification History"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> snl / <leader> snh"
+accion = "Ver el último mensaje / el historial de mensajes"
+claves = ["mensajes", "noice", "historial", "errores"]
+nvim   = ["<leader>snl", "<leader>snh"]
+desc   = ["Noice Last Message", "Noice History"]
+
+[[atajo]]
+grupo  = "Interfaz"
+teclas = "<leader> sna / <leader> snd"
+accion = "Ver todos los mensajes / descartarlos todos"
+claves = ["mensajes", "noice", "descartar"]
+nvim   = ["<leader>sna", "<leader>snd"]
+desc   = ["Noice All", "Dismiss All"]
+
+
+# ──────── Sesiones ────────
+
+[[atajo]]
+grupo  = "Sesiones"
+teclas = "<leader> qs / <leader> ql"
+accion = "Recuperar la sesión de esta carpeta / la última sesión"
+claves = ["sesión", "restaurar", "reabrir", "archivos abiertos"]
+nvim   = ["<leader>qs", "<leader>ql"]
+desc   = ["Restore Session", "Restore Last Session"]
+
+[[atajo]]
+grupo  = "Sesiones"
+teclas = "<leader> qS"
+accion = "Elegir una sesión guardada"
+claves = ["sesión", "proyectos", "elegir"]
+nvim   = ["<leader>qS"]
+desc   = ["Select Session"]
+
+[[atajo]]
+grupo  = "Sesiones"
+teclas = "<leader> qd"
+accion = "No guardar la sesión al salir esta vez"
+claves = ["sesión", "no guardar"]
+nvim   = ["<leader>qd"]
+desc   = ["Don't Save Current Session"]
+
+
+# ──────── Plugins y herramientas ────────
+
+[[atajo]]
+grupo  = "Plugins y herramientas"
+teclas = "<leader> l"
+accion = "Abrir Lazy (gestor de plugins)"
+claves = ["plugins", "actualizar", "instalar", "extensiones"]
+nvim   = ["<leader>l"]
+desc   = ["Lazy"]
+
+[[atajo]]
+grupo  = "Plugins y herramientas"
+teclas = "<leader> cm"
+accion = "Abrir Mason (instalar servidores LSP, formateadores y linters)"
+claves = ["mason", "instalar", "lsp", "herramientas", "linter"]
+nvim   = ["<leader>cm"]
+desc   = ["Mason"]
+
+[[atajo]]
+grupo  = "Plugins y herramientas"
+teclas = "<leader> L"
+accion = "Ver las novedades de LazyVim"
+claves = ["changelog", "novedades", "lazyvim", "actualizaciones"]
+nvim   = ["<leader>L"]
+desc   = ["LazyVim Changelog"]
+
+[[atajo]]
+grupo  = "Plugins y herramientas"
+teclas = ":checkhealth"
+accion = "Revisar si a Neovim o a algún plugin le falta algo"
+claves = ["salud", "diagnóstico", "problemas", "health"]
+
+
+# ──────── Navegación entre líneas ────────
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "j / k"
+accion = "Bajar / subir una línea"
+claves = ["moverse", "mover", "cursor", "ir", "abajo", "arriba", "flechas"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "gg"
+accion = "Ir a la primera línea del archivo"
+claves = ["moverse", "mover", "cursor", "ir", "inicio", "principio", "arriba del todo", "comienzo"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "G"
+accion = "Ir a la última línea del archivo"
+claves = ["moverse", "mover", "cursor", "ir", "final", "fin", "abajo del todo"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = ":42  ó  42G"
+accion = "Ir a la línea número 42"
+claves = ["moverse", "mover", "cursor", "ir", "número de línea", "saltar a línea", "concreta"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "{ / }"
+accion = "Saltar al párrafo anterior / siguiente (línea en blanco)"
+claves = ["moverse", "mover", "cursor", "ir", "bloque", "párrafos", "salto"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "Ctrl + d / Ctrl + u"
+accion = "Bajar / subir media pantalla"
+claves = ["moverse", "mover", "cursor", "ir", "scroll", "desplazar", "página", "avanzar"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "Ctrl + f / Ctrl + b"
+accion = "Bajar / subir una pantalla entera"
+claves = ["moverse", "mover", "cursor", "ir", "scroll", "página", "avanzar", "retroceder", "page down", "page up"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "H / M / L"
+accion = "Ir a la línea de arriba / del centro / de abajo de la pantalla"
+claves = ["moverse", "mover", "cursor", "ir", "visible", "ventana"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "zz / zt / zb"
+accion = "Dejar la línea actual en el centro / arriba / abajo de la pantalla"
+claves = ["centrar", "scroll", "vista", "desplazar"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "Ctrl + e / Ctrl + y"
+accion = "Desplazar la pantalla una línea abajo / arriba sin mover el cursor"
+claves = ["scroll", "vista", "rodar"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "Ctrl + o / Ctrl + i"
+accion = "Volver a la posición anterior / siguiente del cursor"
+claves = ["moverse", "mover", "cursor", "ir", "atrás", "adelante", "historial de saltos", "regresar", "jump"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "%"
+accion = "Saltar al paréntesis, corchete o llave que hace pareja"
+claves = ["moverse", "mover", "cursor", "ir", "bracket", "cierre", "apertura", "emparejar"]
+
+[[atajo]]
+grupo  = "Navegación entre líneas"
+teclas = "+ / -"
+accion = "Ir al primer carácter de la línea siguiente / anterior"
+claves = ["moverse", "mover", "cursor", "ir", "abajo", "arriba"]
+
+
+# ──────── Moverte por el texto ────────
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "h / l"
+accion = "Mover el cursor a la izquierda / derecha"
+claves = ["moverse", "mover", "cursor", "navegación", "carácter", "letra", "flechas"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "w / b"
+accion = "Ir al inicio de la palabra siguiente / anterior"
+claves = ["moverse", "mover", "cursor", "navegación", "avanzar", "retroceder", "saltar palabra"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "e / ge"
+accion = "Ir al final de la palabra siguiente / anterior"
+claves = ["moverse", "mover", "cursor", "navegación", "fin de palabra"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "W / B / E"
+accion = "Lo mismo que w / b / e, pero saltando por espacios (palabras largas)"
+claves = ["moverse", "mover", "cursor", "navegación", "palabra completa", "símbolos"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "0"
+accion = "Ir al principio de la línea"
+claves = ["moverse", "mover", "cursor", "navegación", "inicio", "comienzo", "columna cero", "home"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "^"
+accion = "Ir al primer carácter que no es espacio de la línea"
+claves = ["moverse", "mover", "cursor", "navegación", "inicio", "principio", "texto", "sangría"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "$"
+accion = "Ir al final de la línea"
+claves = ["moverse", "mover", "cursor", "navegación", "fin", "último carácter", "end"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "f + carácter / F + carácter"
+accion = "Saltar hasta ese carácter en la línea, hacia delante / atrás"
+claves = ["moverse", "mover", "cursor", "navegación", "buscar letra", "find"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "t + carácter / T + carácter"
+accion = "Saltar justo antes de ese carácter, hacia delante / atrás"
+claves = ["moverse", "mover", "cursor", "navegación", "hasta", "till"]
+
+[[atajo]]
+grupo  = "Moverte por el texto"
+teclas = "; / ,"
+accion = "Repetir el último salto f / t en el mismo sentido / al revés"
+claves = ["moverse", "mover", "cursor", "navegación", "repetir búsqueda", "siguiente coincidencia"]
+
+
+# ──────── Modos ────────
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "Esc"
+accion = "Volver al modo normal"
+claves = ["salir de inserción", "dejar de escribir", "escape", "cancelar"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "i / a"
+accion = "Escribir antes / después del cursor (modo inserción)"
+claves = ["insertar", "editar", "empezar a escribir", "insert"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "I / A"
+accion = "Escribir al principio / al final de la línea"
+claves = ["insertar", "inserción", "añadir al final", "append"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "o / O"
+accion = "Abrir una línea nueva debajo / encima y escribir"
+claves = ["insertar", "inserción", "nueva línea", "renglón"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "v"
+accion = "Modo visual: seleccionar carácter a carácter"
+claves = ["selección", "marcar", "resaltar", "seleccionar texto"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "V"
+accion = "Modo visual de línea: seleccionar líneas enteras"
+claves = ["selección", "marcar", "seleccionar líneas"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "Ctrl + v"
+accion = "Modo visual de bloque: seleccionar un rectángulo (columnas)"
+claves = ["selección", "columna", "multicursor", "vertical", "bloque"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "gv"
+accion = "Recuperar la última selección visual"
+claves = ["selección", "volver a seleccionar", "marcar otra vez"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = ":"
+accion = "Modo de órdenes (línea de comandos de Vim)"
+claves = ["comando", "ejecutar", "dos puntos", "ex"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "R"
+accion = "Modo reemplazo: escribir encima del texto"
+claves = ["sobrescribir", "replace", "machacar"]
+
+[[atajo]]
+grupo  = "Modos"
+teclas = "Ctrl + o (escribiendo)"
+accion = "Ejecutar una sola orden de modo normal y seguir escribiendo"
+claves = ["inserción", "sin salir", "un comando"]
+
+
+# ──────── Copiar y pegar ────────
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "yy"
+accion = "Copiar la línea entera"
+claves = ["yank", "duplicar", "portapapeles"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "y + movimiento"
+accion = "Copiar lo que abarca el movimiento (yw palabra, y$ hasta el final)"
+claves = ["yank", "portapapeles", "trozo"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "yiw"
+accion = "Copiar la palabra bajo el cursor"
+claves = ["yank", "portapapeles", "palabra entera"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "y (en visual)"
+accion = "Copiar lo seleccionado"
+claves = ["yank", "portapapeles", "selección"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "p / P"
+accion = "Pegar después / antes del cursor"
+claves = ["paste", "poner", "insertar copiado", "portapapeles"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "dd"
+accion = "Cortar (borrar) la línea entera"
+claves = ["eliminar", "quitar línea", "suprimir", "delete"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "d + movimiento"
+accion = "Cortar lo que abarca el movimiento (dw palabra, d$ hasta el final)"
+claves = ["borrar", "eliminar", "delete", "quitar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "D"
+accion = "Cortar desde el cursor hasta el final de la línea"
+claves = ["borrar", "eliminar", "resto de la línea"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "diw / daw"
+accion = "Borrar la palabra bajo el cursor (daw también el espacio)"
+claves = ["eliminar", "cortar", "palabra entera", "quitar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "d (en visual)"
+accion = "Cortar lo seleccionado"
+claves = ["borrar", "eliminar", "selección", "quitar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "cc"
+accion = "Cambiar la línea entera (la borra y entra a escribir)"
+claves = ["reescribir", "sustituir línea", "cortar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "cw / ciw"
+accion = "Cambiar hasta el fin de la palabra / la palabra entera"
+claves = ["reescribir", "sustituir palabra", "editar palabra", "cortar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "C"
+accion = "Cambiar desde el cursor hasta el final de la línea"
+claves = ["reescribir", "sustituir", "resto de la línea", "cortar"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "ci\" / ci( / ci{"
+accion = "Cambiar lo que hay dentro de comillas / paréntesis / llaves"
+claves = ["reescribir", "contenido", "interior", "texto entre comillas", "objeto de texto"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "yi\" / di( / vi{"
+accion = "Copiar / cortar / seleccionar lo de dentro de comillas, paréntesis o llaves"
+claves = ["interior", "contenido", "objeto de texto", "entre comillas"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "\"+y / \"+p"
+accion = "Copiar a / pegar desde el portapapeles del sistema"
+claves = ["clipboard", "macOS", "fuera de vim", "cmd c", "cmd v", "otra aplicación"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "\"0p"
+accion = "Pegar lo último copiado (aunque después hayas borrado algo)"
+claves = ["registro", "yank", "recuperar copiado", "portapapeles"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "<leader> s\""
+accion = "Ver los registros (todo lo copiado y borrado)"
+claves = ["portapapeles", "historial", "pegar anterior", "registers"]
+nvim   = ["<leader>s\""]
+desc   = ["Registers"]
+
+[[atajo]]
+grupo  = "Copiar y pegar"
+teclas = "yyp"
+accion = "Duplicar la línea"
+claves = ["copiar línea", "repetir línea", "clonar"]
+
+
+# ──────── Buscar y reemplazar ────────
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "/texto"
+accion = "Buscar texto hacia delante en el archivo"
+claves = ["encontrar", "search", "localizar", "palabra"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "?texto"
+accion = "Buscar texto hacia atrás en el archivo"
+claves = ["encontrar", "search", "localizar", "anterior"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "n / N"
+accion = "Ir a la coincidencia siguiente / anterior"
+claves = ["resultado", "repetir búsqueda", "próximo", "buscar siguiente"]
+nvim   = ["n", "N"]
+desc   = ["Next Search Result", "Prev Search Result"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "* / #"
+accion = "Buscar la palabra bajo el cursor hacia delante / atrás"
+claves = ["encontrar", "misma palabra", "ocurrencias", "coincidencias"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "Esc"
+accion = "Quitar el resaltado de la búsqueda"
+claves = ["limpiar", "noh", "nohlsearch", "apagar colores", "borrar resaltado"]
+nvim   = ["<Esc>"]
+desc   = ["Escape and Clear hlsearch"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = ":s/viejo/nuevo/g"
+accion = "Reemplazar en la línea actual"
+claves = ["sustituir", "cambiar texto", "replace", "substitute"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = ":%s/viejo/nuevo/g"
+accion = "Reemplazar en todo el archivo"
+claves = ["sustituir", "cambiar texto", "replace", "todas", "substitute"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = ":%s/viejo/nuevo/gc"
+accion = "Reemplazar en todo el archivo preguntando en cada caso"
+claves = ["sustituir", "confirmar", "replace", "uno a uno"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = ":'<,'>s/viejo/nuevo/g"
+accion = "Reemplazar solo dentro de lo seleccionado"
+claves = ["sustituir", "selección", "visual", "replace"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "<leader> sr"
+accion = "Buscar y reemplazar en todo el proyecto"
+claves = ["sustituir", "global", "replace", "varios archivos", "grug"]
+nvim   = ["<leader>sr"]
+desc   = ["Search and Replace"]
+
+[[atajo]]
+grupo  = "Buscar y reemplazar"
+teclas = "<leader> sw"
+accion = "Buscar en el proyecto la palabra bajo el cursor"
+claves = ["grep", "encontrar", "ocurrencias", "usos", "global"]
+nvim   = ["<leader>sw"]
+desc   = ["Visual selection or word (Root Dir)"]
+
+
+# ──────── Deshacer y rehacer ────────
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = "u"
+accion = "Deshacer el último cambio"
+claves = ["undo", "atrás", "revertir", "ctrl z", "volver"]
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = "Ctrl + r"
+accion = "Rehacer lo deshecho"
+claves = ["redo", "adelante", "restaurar", "ctrl y"]
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = "U"
+accion = "Deshacer todos los cambios de la línea"
+claves = ["undo", "revertir línea", "restaurar línea"]
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = "."
+accion = "Repetir el último cambio"
+claves = ["otra vez", "repetir acción", "de nuevo", "punto"]
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = "<leader> su"
+accion = "Ver el historial de cambios (árbol de deshacer)"
+claves = ["undo", "undotree", "versiones", "revertir", "volver atrás"]
+nvim   = ["<leader>su"]
+desc   = ["Undotree"]
+
+[[atajo]]
+grupo  = "Deshacer y rehacer"
+teclas = ":e!"
+accion = "Descartar todos los cambios sin guardar y recargar el archivo"
+claves = ["revertir", "deshacer todo", "volver al guardado", "recargar"]

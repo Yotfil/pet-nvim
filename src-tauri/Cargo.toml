@@ -1,0 +1,42 @@
+[package]
+name = "mascota"
+version = "0.1.0"
+description = "Mascota de escritorio que guía por los atajos de Neovim"
+edition = "2021"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "mascota_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.5", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "=2.4.1"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+toml = "=1.2.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tauri-nspanel = "=2.1.1"
+libc = "=0.2.191"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+  "Win32_Foundation",
+  "Win32_System_Console",
+  "Win32_System_SystemInformation",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+# La app está abierta toda la jornada: binario pequeño y sin símbolos.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

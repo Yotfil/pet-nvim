@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-obtener-estado"
+description = "Enables the obtener_estado command without any pre-configured scope."
+commands.allow = ["obtener_estado"]
+
+[[permission]]
+identifier = "deny-obtener-estado"
+description = "Denies the obtener_estado command without any pre-configured scope."
+commands.deny = ["obtener_estado"]

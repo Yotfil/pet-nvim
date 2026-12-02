@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-obtener-frases"
+description = "Enables the obtener_frases command without any pre-configured scope."
+commands.allow = ["obtener_frases"]
+
+[[permission]]
+identifier = "deny-obtener-frases"
+description = "Denies the obtener_frases command without any pre-configured scope."
+commands.deny = ["obtener_frases"]

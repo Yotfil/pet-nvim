@@ -1,0 +1,61 @@
+# Frases de la mascota, agrupadas por lo que las dispara.
+#
+# Edítalas a tu gusto y reinicia la mascota. Si el archivo queda con un error,
+# se usan las frases iniciales. Si dejas una lista vacía o la borras, para ese
+# disparador se usan también las iniciales.
+#
+# Como mucho dice una frase espontánea cada 20 minutos; las de "sin-resultado"
+# y "clic" responden a algo que haces tú y no cuentan para ese intervalo.
+
+# La primera vez que te ve en el día.
+inicio-jornada = [
+  "¡Buenos días! Yo vigilo los atajos, tú escribe.",
+  "Arrancamos. Hoy no se nos escapa ni un atajo.",
+  "¡Guau! Otro día, otro commit.",
+  "Ya estoy aquí. Ctrl + Shift + Espacio y te digo lo que sé.",
+  "Buenos días. He dormido encima del teclado, perdona las babas.",
+]
+
+# Sobre las 13:00.
+mediodia = [
+  "Huele a comida. ¿Lo dejamos un rato?",
+  "Las 13:00. Mi cuenco no se llena solo.",
+  "Hora de comer. El código no se va a ir a ningún sitio.",
+  "Guarda con <leader> w y vamos a comer.",
+]
+
+# Sobre las 18:00.
+tarde = [
+  "Las 18:00. Los perros sensatos ya están en el parque.",
+  "Ya es tarde. ¿Un último commit y paseo?",
+  "A estas horas los bugs se arreglan peor. Lo dice un perro.",
+  "Se acaba el día. Guarda y estira las patas.",
+]
+
+# Tras 90 minutos seguidos sin una pausa de 5.
+sin-pausa = [
+  "Llevas hora y media sin parar. Estira las patas.",
+  "90 minutos seguidos. Levántate, bebe agua, mira lejos.",
+  "Yo ya habría pedido salir tres veces. Descansa un poco.",
+  "Tu espalda me ha pedido que te diga que pares cinco minutos.",
+  "Pausa. Hasta Vim tiene :q.",
+]
+
+# Cuando buscas algo que no está en el diccionario.
+sin-resultado = [
+  "Eso no me lo sé. Lo apunto para que me lo enseñes.",
+  "Ni olfateando lo encuentro. Queda anotado.",
+  "No está en mi diccionario. Añádelo y la próxima te lo traigo.",
+  "He buscado hasta debajo del sofá. Nada.",
+  "Eso suena a atajo que todavía no me has contado.",
+]
+
+# Cuando haces clic en la mascota.
+clic = [
+  "¡Guau!",
+  "¿Jugamos? Ah, no, que estás trabajando.",
+  "Ráscame detrás de la oreja. La izquierda.",
+  "Ctrl + Shift + Espacio y te busco un atajo.",
+  "Estoy aquí. Sigo vigilando.",
+  "¿Me has llamado?",
+]

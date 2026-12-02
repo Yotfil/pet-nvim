@@ -1,0 +1,5 @@
+# Finales de línea iguales en macOS y Windows (las pruebas comparan archivos).
+* text=auto eol=lf
+*.png binary
+*.icns binary
+*.ico binary

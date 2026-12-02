@@ -1,0 +1,342 @@
+# Mascota
+
+Un perro en pixel art que vive en una esquina de la pantalla y te dice los
+atajos de Neovim cuando se los pides. Pulsas **Ctrl + Shift + Espacio**,
+escribes un par de palabras («ocultar barra», «navegación entre líneas») y
+responde al instante, sin red, con tus propias palabras y tus propios grupos.
+De vez en cuando suelta alguna frase.
+
+Funciona en macOS y está preparada para Windows (ver [Windows](#windows)).
+
+## Uso
+
+| Haces | Pasa |
+|---|---|
+| Ctrl + Shift + Espacio | Se abre la caja de búsqueda junto al perro, con el cursor dentro |
+| Escribes | Filtra mientras escribes; ignora tildes y mayúsculas |
+| Caja vacía, o `comandos` | Lista de grupos; ↑ ↓ y Enter (o clic) para ver los atajos de uno |
+| Esc, o el atajo otra vez | Se cierra y el teclado vuelve a donde estabas |
+| Arrastras el perro | Se queda donde lo sueltes, también tras reiniciar |
+| Clic en el perro | Reacciona |
+| Icono de la barra de menús | Silenciar 1 hora / hasta mañana, ocultar la mascota, abrir el diccionario, salir |
+
+Los atajos marcados con ★ son los tuyos (los de `keymaps.lua`).
+
+Si buscas algo que no está, queda anotado en `sin-resultado.log`: es la lista
+de sinónimos que le faltan al diccionario.
+
+## Instalar
+
+### macOS
+
+Compilada en esta máquina:
+
+```sh
+pnpm install
+pnpm tauri build --bundles app
+cp -R src-tauri/target/release/bundle/macos/Mascota.app /Applications/
+open /Applications/Mascota.app
+```
+
+No aparece en el Dock ni en Cmd + Tab: se maneja desde su icono en la barra de
+menús. Para que arranque al iniciar sesión, añádela en *Ajustes del Sistema →
+General → Ítems de inicio*.
+
+Necesita macOS 12 o posterior.
+
+**Para llevarla a otro Mac**, compila el paquete universal: una sola app para
+Apple Silicon e Intel, que además no lleva dentro las rutas de tu carpeta de
+usuario (una compilación normal sí las lleva).
+
+```sh
+rustup target add x86_64-apple-darwin   # una sola vez
+pnpm empaquetar:mac                     # src-tauri/target/universal-apple-darwin/release/bundle/macos/Mascota.app
+```
+
+El paquete que deja el CI también es universal.
+
+La app no está firmada con un certificado de Apple: lleva solo una firma local
+(«ad hoc»), que es lo que permite a otro Mac abrirla tras pedir permiso en vez
+de darla por dañada. Una copia compilada en tu propia máquina se abre sin
+avisos. Si la descargas o la recibes de otro equipo, macOS la bloqueará la
+primera vez: ábrela, ve a *Ajustes del Sistema → Privacidad y seguridad* y pulsa
+«Abrir igualmente», o quítale la marca de descarga con
+`xattr -dr com.apple.quarantine /Applications/Mascota.app`.
+
+### Windows
+
+El instalador (`Mascota_x.y.z_x64-setup.exe`) se instala solo para tu usuario,
+sin permisos de administrador, y no descarga nada: usa el WebView2 que ya trae
+Windows 11 y casi todos los Windows 10. Si el equipo no lo tiene (algunos
+Windows 10 antiguos o de tipo LTSC), la app lo dice al abrirse; instala
+«Microsoft Edge WebView2 Runtime» desde la web de Microsoft y vuelve a abrirla.
+
+No se puede generar desde macOS. Sale de:
+
+- **GitHub Actions**: sube el proyecto a un repositorio; el flujo
+  `.github/workflows/ci.yml` compila en macOS y en Windows y deja los
+  instaladores como artefactos de la ejecución.
+- **Un equipo con Windows**: `pnpm install` y `pnpm tauri build` (necesita
+  Rust, Node, pnpm y las «Build Tools» de Visual Studio).
+
+Como no está firmado, SmartScreen avisará la primera vez: «Más información» →
+«Ejecutar de todas formas».
+
+> **Estado en Windows:** el código específico de Windows compila, pero no se ha
+> ejecutado nunca en un Windows real. El foco al abrir y cerrar la caja y el
+> icono de la bandeja están sin probar hasta que alguien lo haga (tarea 9.4).
+
+## Tus archivos
+
+Todo lo que la mascota lee y escribe está en una carpeta:
+
+- macOS: `~/.config/mascota/`
+- Windows: `%APPDATA%\mascota\`
+
+| Archivo | Qué es |
+|---|---|
+| `atajos.toml` | El diccionario. Lo editas tú |
+| `frases.toml` | Las frases de la mascota. Lo editas tú |
+| `sin-resultado.log` | Búsquedas que no encontraron nada (fecha y consulta) |
+| `estado.json` | Posición, silencio y atajo global |
+| `mascota.lock` | Vacío. Marca que la mascota está abierta, para que no se abra dos veces |
+
+Los dos primeros se crean la primera vez con el contenido inicial y **nunca se
+sobrescriben**. Puedes borrar cualquiera: se vuelve a crear.
+
+### `atajos.toml`
+
+```toml
+[[atajo]]
+grupo  = "Moverte entre ventanas"                    # obligatorio
+teclas = "<leader> e"                                # obligatorio: para leerlas tú
+accion = "Abrir o cerrar el explorador de archivos"  # obligatorio
+claves = ["barra", "lateral", "ocultar", "árbol"]    # otras palabras con las que lo buscarías
+propio = false                                       # true = atajo tuyo (★)
+nvim   = ["<leader>e"]                               # las teclas en notación de Neovim
+desc   = ["Explorer Snacks (root dir)"]              # descripción de Neovim dada por buena
+```
+
+- Solo `grupo`, `teclas` y `accion` son obligatorios.
+- Una búsqueda encuentra la entrada si **todas** las palabras escritas aparecen
+  en la acción, las claves, las teclas o el grupo. Si no encuentras algo como
+  lo buscarías, añade esa palabra a `claves`.
+- El orden de los grupos y de los atajos en pantalla es el del archivo.
+- `nvim` marca la entrada como mapeo de tu configuración: es lo que comprueba
+  `--verificar`. Lleva una tecla por mapeo (`"Ctrl + j / Ctrl + k"` →
+  `["<C-j>", "<C-k>"]`) y `desc`, si la pones, una descripción por tecla. Con
+  `mapeo = false` la verificación se salta esa entrada.
+- Guarda y vuelve a abrir la caja: los cambios se ven sin reiniciar. Si el
+  archivo queda con un error, la caja te dice en qué línea está y sigue
+  funcionando con la última versión válida. El archivo nunca se toca.
+- Máximo 1 MB.
+
+Se abre desde el menú («Abrir diccionario») con tu editor de texto por defecto.
+
+### `frases.toml`
+
+Una lista de frases por disparador: `inicio-jornada`, `mediodia` (sobre las
+13:00), `tarde` (sobre las 18:00), `sin-pausa` (90 minutos seguidos sin una
+pausa de 5), `sin-resultado` y `clic`.
+
+```toml
+sin-pausa = [
+  "Llevas hora y media sin parar. Estira las patas.",
+  "Mi frase nueva.",
+]
+```
+
+Los cambios se leen al arrancar. Como mucho dice una frase espontánea cada 20
+minutos; las de `sin-resultado` y `clic` responden a algo que haces tú y no
+cuentan. Si el archivo no es válido se usan las frases iniciales.
+
+### `estado.json`
+
+Para cambiar el atajo global, edita `"atajo"` con la app cerrada (por ejemplo
+`"Alt+Space"` o `"Ctrl+Shift+KeyK"`) y vuelve a abrirla. Si un valor del
+archivo no es válido se usa el de por defecto.
+
+## Verificar el diccionario contra Neovim
+
+```sh
+/Applications/Mascota.app/Contents/MacOS/mascota --verificar
+```
+
+(En Windows: `mascota.exe --verificar` desde la carpeta donde se instaló.)
+
+No abre ninguna ventana ni modifica nada. Ejecuta `nvim --headless`, le pide la
+lista de mapeos y la compara con las entradas que tienen `nvim`:
+
+- **Ya no existen**: teclas del diccionario que Neovim ya no tiene mapeadas.
+- **Cambiaron de función**: existen, pero su descripción ya no es la de `desc`.
+- **Mapeos tuyos sin entrada**: definidos en tu carpeta de configuración de
+  Neovim y ausentes del diccionario.
+
+Termina con código 0 si todo está al día, 1 si hay hallazgos y 2 si no pudo
+ejecutarse (no hay `nvim`, o tu configuración no carga).
+
+Limitaciones:
+
+- **Los atajos de LSP no se comprueban** (`gd`, `gr`, `K`, `<leader>ca`,
+  `<leader>cr`): solo existen cuando hay un servidor de lenguaje conectado a un
+  archivo. Están en el diccionario sin `nvim`, igual que el Vim de serie.
+- La verificación carga tu configuración de Neovim, que es código tuyo y de tus
+  plugins: lo mismo que ocurre al abrir Neovim. Por eso solo se ejecuta cuando
+  la pides; la app con ventana no lanza Neovim nunca.
+
+## Qué puede y qué no puede hacer la app
+
+Está pensada para estar abierta toda la jornada sin ser un riesgo.
+
+**No hace:**
+
+- **Red**: ninguna conexión, ni saliente ni entrante. Sin telemetría, sin
+  actualizaciones automáticas, sin recursos remotos. Ninguna librería de red
+  llega al binario (lo comprueba una prueba).
+- **Permisos**: no pide accesibilidad, monitorización de entrada, grabación de
+  pantalla, cámara ni micrófono, ni privilegios de administrador.
+- **Teclado**: no ve lo que tecleas en otras apps. Solo recibe el atajo global
+  (lo registra el sistema) y, para saber si llevas mucho rato sin pausa,
+  pregunta al sistema *cuánto hace* de la última pulsación, no cuál fue.
+- **Portapapeles y otras ventanas**: no los lee.
+- **Otros programas**: la app con ventana no ejecuta ninguno, salvo abrir su
+  propio `atajos.toml` con el editor por defecto cuando lo pides en el menú.
+
+**Sí hace:**
+
+- Leer y escribir los archivos de su carpeta de configuración. Todo el
+  acceso a disco pasa por un único módulo que no acepta rutas. En macOS, lo que
+  crea nace sin acceso para otros usuarios del equipo (una carpeta que ya
+  existía conserva sus permisos); en Windows, `%APPDATA%` ya es privada.
+- El motor web del sistema (WebKit en macOS, WebView2 en Windows) crea su
+  propia carpeta de caché para la app (`~/Library/WebKit/app.mascota.escritorio`
+  y `~/Library/Caches/app.mascota.escritorio`; `%LOCALAPPDATA%\app.mascota.escritorio`).
+  No se puede evitar; la app no guarda nada suyo ahí (no usa almacenamiento del
+  navegador ni cookies).
+- En `--verificar`, y solo ahí, ejecutar `nvim` con argumentos fijos.
+
+**La interfaz (la parte web) está encerrada:**
+
+- Solo puede pedir seis operaciones a la app, ninguna con rutas, órdenes ni
+  direcciones: obtener el diccionario, las frases y el estado, cerrar la caja,
+  anotar una búsqueda sin resultado y ajustar el tamaño de la ventana.
+- Política de contenido estricta (`default-src 'none'`, sin `unsafe-inline` ni
+  `unsafe-eval`), navegación a otras direcciones bloqueada y sin ventanas nuevas.
+- El contenido de tus archivos se pinta siempre como texto, nunca como HTML.
+
+Todo esto lo vigilan pruebas automáticas (`src-tauri/tests/seguridad.rs`,
+`src-tauri/tests/capas.rs`, `scripts/lint.mjs`): si alguien añade un permiso, un
+plugin, un origen o una librería de red, fallan.
+
+### Revisión sobre la app compilada
+
+Hecha el 2026-11-14 en macOS 27.2 (Apple Silicon) sobre `Mascota.app` compilada
+en modo final, con la app 11 minutos abierta:
+
+| Qué se miró | Cómo | Resultado |
+|---|---|---|
+| Conexiones de red | `lsof -i` sobre el proceso y sobre su auxiliar de red de WebKit | Ninguna |
+| Archivos | Archivos abiertos del proceso y archivos nuevos en el equipo | Solo `~/.config/mascota/` y la caché propia de WebKit |
+| Procesos lanzados | Hijos del proceso | Ninguno |
+| Permisos | `codesign --entitlements`, `Info.plist` | Sin *entitlements* y sin ninguna clave de permiso |
+| APIs sensibles en el binario | Símbolos importados | Solo el atajo global y «segundos desde la última entrada» (ver nota) |
+| Librerías de red en el binario | `cargo tree` por destino (prueba automática) | Ninguna |
+| Vulnerabilidades conocidas | `cargo audit`, `pnpm audit` | Ninguna (dos avisos de mantenimiento en dependencias que solo se usan en Linux) |
+| Ganchos de prueba | Cadenas del binario | La autoprueba y `MASCOTA_CARPETA` no existen en la compilación final |
+
+Nota: la librería del atajo global incluye código para vigilar teclas
+multimedia interceptando eventos, lo que sí pediría un permiso. Solo se activa
+si el atajo es una tecla multimedia, y la app rechaza esos atajos (y los que no
+llevan modificador) al leer `estado.json`.
+
+No se pudo usar `fs_usage` (pide administrador); la lista de archivos sale de
+`lsof` y de buscar archivos nuevos. Que no aparece ningún diálogo de permisos
+en el primer arranque se deduce de lo anterior; no se observó en pantalla.
+
+### Consumo en reposo
+
+Misma sesión, tras 10 minutos sin tocarla (el perro sigue animado):
+
+| Proceso | Memoria | CPU media |
+|---|---|---|
+| `mascota` | 36 MB propios (126 MB residentes contando librerías compartidas del sistema) | 0,7 % de un núcleo |
+| WebKit: contenido | 36 MB residentes | 0,6 % |
+| WebKit: gráficos | 27 MB residentes | 0,4 % |
+| WebKit: red (sin conexiones) | 11 MB residentes | 0 % |
+
+La app ocupa 4,4 MB en disco. El consumo de CPU en reposo es el de la animación
+del perro; con «reducir movimiento» activado en el sistema, la animación se
+detiene.
+
+## Cambiar el aspecto
+
+El personaje y el estilo son un **tema**: una carpeta en `src/temas/`. La
+lógica (búsqueda, frases, diccionario) no sabe qué aspecto tiene.
+
+Para cambiar de tema, edita la única línea de `src/temas/activo.ts`:
+
+```ts
+export { tema } from "./minimo";   // antes "./perro"
+```
+
+y ejecuta `pnpm iconos` para que el icono de la app y el de la barra de menús
+sigan al personaje. `minimo` es un tema de ejemplo (otro personaje, otros
+colores, otra tipografía) que demuestra que nada más cambia.
+
+Para crear uno, copia `src/temas/perro/` con otro nombre y edita:
+
+| Archivo | Contenido |
+|---|---|
+| `tema.css` | Colores, tipografía, medidas y formas, como variables CSS |
+| `sprites.txt` | Los píxeles del personaje, en texto: un carácter es un píxel |
+| `tema.json` | Tamaño de cuadro y cuántos cuadros tiene cada estado |
+| `index.ts` | Une los anteriores; no se toca |
+
+Estados que hay que dibujar: `reposo`, `hablando`, `contento` (búsqueda con
+resultados) y `dormido` (silenciada). Tras editar `sprites.txt`, `pnpm sprites`
+regenera `sprites.png`. `pnpm test` comprueba el tema contra el contrato
+(`src/temas/contrato.ts`) y dice qué falta.
+
+Para trabajar el diseño sin compilar la app: `pnpm dev` y abre
+`http://127.0.0.1:1420` en un navegador; la interfaz funciona con datos de
+muestra.
+
+## Desarrollo
+
+Requisitos: Node 24, pnpm 12 y Rust (la versión la fija `rust-toolchain.toml`;
+`rustup` la instala sola). En macOS bastan las Command Line Tools.
+
+```sh
+pnpm install
+pnpm tauri dev                   # la app, recargando al editar
+pnpm test                        # lint + pruebas web + pruebas Rust + auditorías
+pnpm test:local                  # lo mismo sin las auditorías (no necesita red)
+pnpm tauri build --bundles app   # Mascota.app en src-tauri/target/release/bundle/macos/
+pnpm empaquetar:mac              # Mascota.app universal y sin rutas personales, para otro Mac
+```
+
+`pnpm auditar` necesita `cargo install cargo-audit --locked`.
+
+### Capas
+
+| Capa | Dónde | Qué contiene |
+|---|---|---|
+| Núcleo | `src/nucleo/`, `src-tauri/src/nucleo/` | Búsqueda, motor de frases, diccionario, verificación, geometría. Funciones puras: sin Tauri, sin disco, sin reloj |
+| Plataforma | `src-tauri/src/plataforma/` | Lo que depende del sistema (foco, inactividad, carpeta, hora). Único sitio con código de macOS o de Windows |
+| Interfaz | `src/interfaz/`, `src/main.ts` | Vistas que pintan lo que decide el núcleo. Sin colores ni medidas propias |
+| Tema | `src/temas/<tema>/` | Aspecto. Sin lógica |
+
+`src/puente.ts` es el único archivo web que habla con Rust; `src/textos.ts` y
+`src-tauri/src/textos.rs` tienen todos los textos.
+
+### Autoprueba
+
+Las compilaciones de desarrollo pueden recorrer solas la app y escribir lo que
+observan (foco, búsqueda, registro, silencio…). No existe en la compilación
+final.
+
+```sh
+MASCOTA_AUTOPRUEBA=1 MASCOTA_CARPETA=/tmp/mascota-prueba pnpm tauri dev
+```
+
+`MASCOTA_CARPETA` desvía la carpeta de configuración para no tocar la real.

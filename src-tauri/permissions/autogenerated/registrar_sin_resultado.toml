@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-registrar-sin-resultado"
+description = "Enables the registrar_sin_resultado command without any pre-configured scope."
+commands.allow = ["registrar_sin_resultado"]
+
+[[permission]]
+identifier = "deny-registrar-sin-resultado"
+description = "Denies the registrar_sin_resultado command without any pre-configured scope."
+commands.deny = ["registrar_sin_resultado"]

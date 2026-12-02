@@ -1,0 +1,148 @@
+/* Estructura. Colores, tipografía, medidas y formas vienen de las variables
+   del tema (src/temas/<tema>/tema.css); aquí no hay ningún valor de aspecto. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Todo lo visible. Su tamaño es el de la ventana; la mascota queda en la
+   esquina que indica Rust según dónde haya hueco en la pantalla. */
+#raiz {
+  position: absolute;
+  display: flex;
+  width: max-content;
+  gap: var(--separacion);
+  font: var(--fuente);
+  color: var(--texto);
+}
+#raiz[data-horizontal="derecha"] { right: 0; align-items: flex-end; }
+#raiz[data-horizontal="izquierda"] { left: 0; align-items: flex-start; }
+#raiz[data-vertical="abajo"] { bottom: 0; flex-direction: column; }
+#raiz[data-vertical="arriba"] { top: 0; flex-direction: column-reverse; }
+
+[hidden] { display: none !important; }
+
+/* ── Caja de búsqueda ── */
+.caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--caja-separacion);
+  width: var(--caja-ancho);
+  box-sizing: border-box;
+  padding: var(--caja-relleno);
+  background: var(--caja-fondo);
+  border: var(--caja-borde);
+  border-radius: var(--caja-radio);
+  box-shadow: var(--caja-sombra);
+}
+
+.caja__campo {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--campo-relleno);
+  border: var(--campo-borde);
+  border-radius: var(--campo-radio);
+  outline: 0;
+  background: var(--campo-fondo);
+  color: var(--texto);
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.caja__campo::placeholder { color: var(--texto-tenue); }
+
+.caja__aviso {
+  margin: 0;
+  padding: var(--aviso-relleno);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  border-radius: var(--campo-radio);
+  font: var(--fuente-pequena);
+  overflow-wrap: anywhere;
+}
+
+.caja__titulo,
+.caja__pie,
+.caja__vacio {
+  margin: 0;
+  font: var(--fuente-pequena);
+  color: var(--texto-tenue);
+}
+.caja__vacio { color: var(--texto); padding: var(--fila-relleno); overflow-wrap: anywhere; }
+
+.caja__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: var(--lista-alto-max);
+  overflow-y: auto;
+}
+
+.grupo,
+.resultado {
+  display: grid;
+  gap: var(--fila-separacion);
+  padding: var(--fila-relleno);
+  border-radius: var(--fila-radio);
+}
+.grupo { grid-template-columns: 1fr auto; cursor: pointer; }
+.resultado { grid-template-columns: var(--teclas-ancho) 1fr; }
+
+.grupo[aria-selected="true"],
+.resultado[aria-selected="true"] { background: var(--fila-seleccion); }
+
+.grupo__total { color: var(--texto-tenue); font: var(--fuente-pequena); }
+
+.resultado__teclas {
+  font: var(--fuente-teclas);
+  color: var(--teclas-texto);
+  overflow-wrap: anywhere;
+}
+.resultado__marca { color: var(--propio); margin-inline-end: var(--marca-separacion); }
+.resultado--propio .resultado__teclas { color: var(--propio); }
+.resultado__accion { overflow-wrap: anywhere; }
+.resultado__grupo {
+  grid-column: 2;
+  color: var(--texto-tenue);
+  font: var(--fuente-pequena);
+}
+
+/* ── Bocadillo ── */
+.bocadillo {
+  max-width: var(--bocadillo-ancho-max);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--bocadillo-relleno);
+  background: var(--bocadillo-fondo);
+  border: var(--bocadillo-borde);
+  border-radius: var(--bocadillo-radio);
+  box-shadow: var(--bocadillo-sombra);
+  overflow-wrap: anywhere;
+}
+
+/* ── Mascota ──
+   La hoja de sprites la pone el tema (--mascota-hoja); qué fila y qué cuadro
+   se ven lo pone mascota.ts a partir de tema.json. No se usa una animación
+   CSS: el cuadro solo cambia unas pocas veces por segundo, y así el motor web
+   no redibuja en cada fotograma con la app en reposo. */
+.mascota {
+  width: var(--mascota-ancho);
+  height: var(--mascota-alto);
+  flex: none;
+}
+.mascota--oculta { visibility: hidden; }
+.mascota__sprite {
+  width: 100%;
+  height: 100%;
+  background-image: var(--mascota-hoja);
+  background-repeat: no-repeat;
+  background-size: calc(var(--hoja-columnas) * 100%) calc(var(--hoja-filas) * 100%);
+  background-position: calc(var(--cuadro) * -1 * var(--mascota-ancho)) calc(var(--fila) * -1 * var(--mascota-alto));
+  image-rendering: pixelated;
+}

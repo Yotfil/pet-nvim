@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-obtener-diccionario"
+description = "Enables the obtener_diccionario command without any pre-configured scope."
+commands.allow = ["obtener_diccionario"]
+
+[[permission]]
+identifier = "deny-obtener-diccionario"
+description = "Denies the obtener_diccionario command without any pre-configured scope."
+commands.deny = ["obtener_diccionario"]

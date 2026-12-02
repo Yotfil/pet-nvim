@@ -1,0 +1,12 @@
+{
+  "nombre": "Mínimo (tema de ejemplo)",
+  "cuadro": { "ancho": 32, "alto": 32 },
+  "columnas": 2,
+  "filas": 4,
+  "estados": {
+    "reposo": { "fila": 0, "cuadros": 2, "duracion_ms": 1600 },
+    "hablando": { "fila": 1, "cuadros": 2, "duracion_ms": 400 },
+    "contento": { "fila": 2, "cuadros": 2, "duracion_ms": 400 },
+    "dormido": { "fila": 3, "cuadros": 2, "duracion_ms": 2400 }
+  }
+}
