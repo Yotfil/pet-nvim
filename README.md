@@ -76,6 +76,11 @@ avisará la primera vez:
   `xattr -dr com.apple.quarantine /Applications/Mascota.app`.
 - **Windows**: SmartScreen → «Más información» → «Ejecutar de todas formas».
 
+En un equipo de empresa, el antivirus o la protección corporativa (CrowdStrike,
+Defender for Endpoint y similares) puede bloquear el instalador precisamente
+por no estar firmado. No intentes saltártelo: pide permiso a tu equipo de TI,
+que puede revisar el código y autorizarlo.
+
 Las versiones publicadas son preliminares: la de Windows compila y pasa sus
 pruebas, pero nadie la ha usado todavía en un Windows real (ver
 [Windows](#windows)).
