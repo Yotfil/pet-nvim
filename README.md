@@ -48,8 +48,37 @@ de sinónimos que le faltan al diccionario.
 
 ## Descargar e instalar
 
-Todavía no hay una versión publicada para descargar con un clic. Hay dos
-caminos: compilarla tú (lo más directo) o bajar el instalador que genera el CI.
+Hay dos caminos: bajar el instalador ya compilado (lo más rápido) o compilarla
+tú desde el código.
+
+### Instalador ya compilado
+
+En la página de [versiones](https://github.com/Yotfil/pet-nvim/releases) del
+repositorio, abre la más reciente y descarga, en «Assets»:
+
+- **macOS** (12 o posterior, Apple Silicon o Intel): el archivo `.dmg`. Ábrelo
+  y arrastra Mascota a Aplicaciones.
+- **Windows** (10 u 11): el archivo `-setup.exe`. Se instala solo para tu
+  usuario, sin permisos de administrador.
+
+Ninguno de los dos está firmado con un certificado de pago, así que el sistema
+avisará la primera vez:
+
+- **macOS**: la app lleva solo una firma local («ad hoc»). Ábrela, ve a
+  *Ajustes del Sistema → Privacidad y seguridad* y pulsa «Abrir igualmente», o
+  quítale la marca de descarga con
+  `xattr -dr com.apple.quarantine /Applications/Mascota.app`.
+- **Windows**: SmartScreen → «Más información» → «Ejecutar de todas formas».
+
+Las versiones publicadas son preliminares: la de Windows compila y pasa sus
+pruebas, pero nadie la ha usado todavía en un Windows real (ver
+[Windows](#windows)).
+
+Además, cada cambio en `main` se compila en GitHub Actions. Si quieres lo
+último sin esperar a una versión, en la pestaña
+[Actions](https://github.com/Yotfil/pet-nvim/actions) abre la última ejecución
+en verde y descarga `mascota-macOS` o `mascota-Windows` (hace falta haber
+iniciado sesión en GitHub; se conservan 14 días).
 
 ### Requisitos para compilar
 
@@ -59,7 +88,7 @@ caminos: compilarla tú (lo más directo) o bajar el instalador que genera el CI
 - macOS: las Command Line Tools (`xcode-select --install`). No hace falta Xcode.
 - Windows: las «Build Tools» de Visual Studio con la carga de C++.
 
-### macOS
+### Compilar en macOS
 
 Necesita macOS 12 o posterior.
 
@@ -72,7 +101,8 @@ cp -R src-tauri/target/release/bundle/macos/Mascota.app /Applications/
 open /Applications/Mascota.app
 ```
 
-La primera compilación tarda unos minutos. Al abrirla:
+La primera compilación tarda unos minutos. Una copia compilada en tu propia
+máquina se abre sin avisos del sistema. Al abrirla:
 
 - Aparece el perro en la esquina inferior derecha y un icono en la barra de
   menús. No sale en el Dock ni en Cmd + Tab: se maneja desde ese icono.
@@ -111,24 +141,6 @@ Runtime» desde la web de Microsoft y vuelve a abrirla.
 > **Estado en Windows:** el código específico de Windows compila y sus pruebas
 > unitarias pasan en el CI, pero nadie ha usado todavía la app en un Windows real.
 > El foco al abrir y cerrar la caja y el icono de la bandeja están sin probar.
-
-### Instalador ya compilado
-
-Cada cambio en `main` se compila en GitHub Actions para macOS (universal) y
-para Windows. En la pestaña
-[Actions](https://github.com/Yotfil/pet-nvim/actions) del repositorio, abre la
-última ejecución en verde y descarga `mascota-macOS` o `mascota-Windows` (hace
-falta haber iniciado sesión en GitHub; se conservan 14 días).
-
-Ninguno de los dos está firmado con un certificado de pago, así que el sistema
-avisará la primera vez:
-
-- **macOS**: la app lleva solo una firma local («ad hoc»). Ábrela, ve a
-  *Ajustes del Sistema → Privacidad y seguridad* y pulsa «Abrir igualmente», o
-  quítale la marca de descarga con
-  `xattr -dr com.apple.quarantine /Applications/Mascota.app`. Una copia
-  compilada en tu propia máquina se abre sin avisos.
-- **Windows**: SmartScreen → «Más información» → «Ejecutar de todas formas».
 
 ## Tus archivos
 
@@ -392,3 +404,7 @@ MASCOTA_AUTOPRUEBA=1 MASCOTA_CARPETA=/tmp/mascota-prueba pnpm tauri dev
 ```
 
 `MASCOTA_CARPETA` desvía la carpeta de configuración para no tocar la real.
+
+## Licencia
+
+[MIT](LICENSE).
