@@ -53,13 +53,19 @@ tú desde el código.
 
 ### Instalador ya compilado
 
-En la página de [versiones](https://github.com/Yotfil/pet-nvim/releases) del
-repositorio, abre la más reciente y descarga, en «Assets»:
+Versión 0.1.0 (preliminar):
 
-- **macOS** (12 o posterior, Apple Silicon o Intel): el archivo `.dmg`. Ábrelo
-  y arrastra Mascota a Aplicaciones.
-- **Windows** (10 u 11): el archivo `-setup.exe`. Se instala solo para tu
-  usuario, sin permisos de administrador.
+| Sistema | Descarga |
+|---|---|
+| macOS 12 o posterior, Apple Silicon o Intel | [Mascota_0.1.0_universal.dmg](https://github.com/Yotfil/pet-nvim/releases/download/v0.1.0/Mascota_0.1.0_universal.dmg) |
+| Windows 10 u 11, 64 bits | [Mascota_0.1.0_x64-setup.exe](https://github.com/Yotfil/pet-nvim/releases/download/v0.1.0/Mascota_0.1.0_x64-setup.exe) |
+
+- **macOS**: abre el `.dmg` y arrastra Mascota a Aplicaciones.
+- **Windows**: ejecuta el instalador. Se instala solo para tu usuario, sin
+  permisos de administrador.
+
+Las notas de cada versión, sus sumas SHA-256 y las versiones anteriores están
+en la página de [versiones](https://github.com/Yotfil/pet-nvim/releases).
 
 Ninguno de los dos está firmado con un certificado de pago, así que el sistema
 avisará la primera vez:
