@@ -15,13 +15,17 @@ El valor está en el diccionario (`atajos.toml`, editable a mano); la mascota es
 
 ## Estado
 
-Implementado el 2026-11-14 a partir del cambio de OpenSpec `openspec/changes/mascota-guia-nvim/` (propuesta, cuatro specs, diseño y tareas). Ese cambio es la fuente de verdad del comportamiento; `design.md` recoge además lo que cambió al implementar. No es un repositorio git.
+Implementado el 2026-11-14 a partir del cambio de OpenSpec `openspec/changes/mascota-guia-nvim/` (propuesta, cuatro specs, diseño y tareas). Ese cambio es la fuente de verdad del comportamiento; `design.md` recoge además lo que cambió al implementar.
+
+Desde el 2026-12-02 está publicado en `github.com/Yotfil/pet-nvim` (público, licencia MIT). Cada subida a `main` pasa por el CI (`.github/workflows/ci.yml`), que prueba y compila en macOS y en Windows. Hay una versión preliminar, `v0.1.0`, publicada a mano con los instaladores que generó el CI; el README enlaza directamente a sus archivos, así que hay que actualizar esos enlaces en cada versión. Los commits llevan la dirección `noreply` de GitHub (configurada en este repositorio), no un correo personal.
 
 `tasks.md` dice qué está hecho. Las comprobaciones a mano en macOS (foco, transparencia, arrastre, menú y el recorrido final de la app compilada) se hicieron el 2026-11-26 y pasaron. **Lo único sin marcar necesita a una persona**, no más código:
 
-- **9.4 — Windows**: el código de Windows compila (`cargo check --target x86_64-pc-windows-msvc`) pero nunca se ha ejecutado en Windows. Hace falta CI (subir el repo a GitHub) o un equipo con Windows.
+- **9.4 — Windows**: el código de Windows compila y pasa las pruebas en el CI, y hay instalador en la `v0.1.0`, pero nadie ha usado la app en un Windows real. Hace falta un equipo con Windows.
 
 - **12.5 — Otro Mac**: tras la revisión del 2026-12-02 (grupo 12 de `tasks.md`), el paquete universal firmado ad hoc arranca aquí en sus dos arquitecturas, pero nadie lo ha descargado en otro Mac para ver qué dice Gatekeeper, ni se ha comprobado a mano que el arrastre sigue guardando la posición.
+
+Pendiente de hacer (sí es código): **automatizar las versiones con el CI**, para que al crear una etiqueta `v…` se compile y se publique la versión con sus instaladores. Hoy el flujo solo tiene `contents: read` y no usa secretos; publicar exigirá `contents: write` en ese trabajo y nada más.
 
 Si el foco dejara de volver a la terminal (por ejemplo, tras actualizar macOS o Tauri), el plan de reserva es la alternativa A de la decisión 2 del diseño; todo el cambio queda dentro de `src-tauri/src/plataforma/macos.rs`.
 
