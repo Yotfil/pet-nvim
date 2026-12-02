@@ -63,6 +63,12 @@ jobs:
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
 
+      # Una prueba recorre el árbol de dependencias de macOS y de Windows sin
+      # red (`cargo tree --offline`): hacen falta las de todos los destinos, no
+      # solo las del sistema donde se compila.
+      - name: Descargar las dependencias de Rust de todos los destinos
+        run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
+
       - name: Lint
         run: pnpm lint
 

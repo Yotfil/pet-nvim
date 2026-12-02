@@ -1,12 +1,31 @@
 # Mascota
 
-Un perro en pixel art que vive en una esquina de la pantalla y te dice los
-atajos de Neovim cuando se los pides. Pulsas **Ctrl + Shift + Espacio**,
-escribes un par de palabras («ocultar barra», «navegación entre líneas») y
-responde al instante, sin red, con tus propias palabras y tus propios grupos.
-De vez en cuando suelta alguna frase.
+Una mascota de escritorio (un perro en pixel art) que vive en una esquina de la
+pantalla y te dice los atajos de Neovim cuando se los pides. Pulsas
+**Ctrl + Shift + Espacio**, escribes un par de palabras («ocultar barra»,
+«navegación entre líneas») y responde al instante, sin red.
 
 Funciona en macOS y está preparada para Windows (ver [Windows](#windows)).
+
+## Para qué sirve
+
+Neovim tiene cientos de atajos, y cada configuración y cada plugin añaden los
+suyos. Cuando no recuerdas uno, lo normal es salir del editor a buscarlo: en
+una chuleta, en la documentación o preguntándole a alguien. Mascota quiere que
+esa consulta cueste menos que cambiar de ventana:
+
+- **Sin soltar el teclado.** Un atajo global abre la caja de búsqueda, `Esc` la
+  cierra y el foco vuelve a la terminal donde estabas.
+- **Con tus palabras.** No hace falta recordar el nombre exacto de la acción:
+  cada atajo lleva sinónimos, así que «barra lateral» encuentra «explorador de
+  archivos». Lo que no encuentres queda anotado para que añadas la palabra.
+- **Con tus atajos.** El diccionario es un archivo de texto que editas a mano,
+  y la app puede compararlo con tu Neovim real para avisarte de lo que cambió.
+- **Local y discreta.** Sin red, sin cuenta, sin telemetría y sin permisos
+  especiales del sistema (ver [qué puede y qué no puede hacer](#qué-puede-y-qué-no-puede-hacer-la-app)).
+
+Además hace algo de compañía: de vez en cuando suelta una frase, y te avisa si
+llevas mucho rato sin parar.
 
 ## Uso
 
@@ -20,71 +39,96 @@ Funciona en macOS y está preparada para Windows (ver [Windows](#windows)).
 | Clic en el perro | Reacciona |
 | Icono de la barra de menús | Silenciar 1 hora / hasta mañana, ocultar la mascota, abrir el diccionario, salir |
 
-Los atajos marcados con ★ son los tuyos (los de `keymaps.lua`).
+Los atajos marcados con ★ son los propios de quien usa el diccionario (los que
+definió en su configuración), para distinguirlos de los que trae Neovim o una
+distribución como LazyVim.
 
 Si buscas algo que no está, queda anotado en `sin-resultado.log`: es la lista
 de sinónimos que le faltan al diccionario.
 
-## Instalar
+## Descargar e instalar
+
+Todavía no hay una versión publicada para descargar con un clic. Hay dos
+caminos: compilarla tú (lo más directo) o bajar el instalador que genera el CI.
+
+### Requisitos para compilar
+
+- [Node](https://nodejs.org) 24 y [pnpm](https://pnpm.io) 12.
+- [Rust](https://rustup.rs) instalado con `rustup`. La versión exacta la fija
+  `rust-toolchain.toml` y se instala sola la primera vez.
+- macOS: las Command Line Tools (`xcode-select --install`). No hace falta Xcode.
+- Windows: las «Build Tools» de Visual Studio con la carga de C++.
 
 ### macOS
 
-Compilada en esta máquina:
+Necesita macOS 12 o posterior.
 
 ```sh
+git clone https://github.com/Yotfil/pet-nvim.git
+cd pet-nvim
 pnpm install
 pnpm tauri build --bundles app
 cp -R src-tauri/target/release/bundle/macos/Mascota.app /Applications/
 open /Applications/Mascota.app
 ```
 
-No aparece en el Dock ni en Cmd + Tab: se maneja desde su icono en la barra de
-menús. Para que arranque al iniciar sesión, añádela en *Ajustes del Sistema →
-General → Ítems de inicio*.
+La primera compilación tarda unos minutos. Al abrirla:
 
-Necesita macOS 12 o posterior.
+- Aparece el perro en la esquina inferior derecha y un icono en la barra de
+  menús. No sale en el Dock ni en Cmd + Tab: se maneja desde ese icono.
+- Se crea `~/.config/mascota/` con un diccionario y unas frases de ejemplo
+  (ver [Tus archivos](#tus-archivos)).
+- Para que arranque al iniciar sesión, añádela en *Ajustes del Sistema →
+  General → Ítems de inicio*.
 
-**Para llevarla a otro Mac**, compila el paquete universal: una sola app para
-Apple Silicon e Intel, que además no lleva dentro las rutas de tu carpeta de
-usuario (una compilación normal sí las lleva).
+**Para pasarle la app a otra persona**, compila el paquete universal: una sola
+app para Apple Silicon e Intel, que además no lleva dentro las rutas de la
+carpeta de usuario de quien la compiló (una compilación normal sí las lleva).
 
 ```sh
 rustup target add x86_64-apple-darwin   # una sola vez
 pnpm empaquetar:mac                     # src-tauri/target/universal-apple-darwin/release/bundle/macos/Mascota.app
 ```
 
-El paquete que deja el CI también es universal.
-
-La app no está firmada con un certificado de Apple: lleva solo una firma local
-(«ad hoc»), que es lo que permite a otro Mac abrirla tras pedir permiso en vez
-de darla por dañada. Una copia compilada en tu propia máquina se abre sin
-avisos. Si la descargas o la recibes de otro equipo, macOS la bloqueará la
-primera vez: ábrela, ve a *Ajustes del Sistema → Privacidad y seguridad* y pulsa
-«Abrir igualmente», o quítale la marca de descarga con
-`xattr -dr com.apple.quarantine /Applications/Mascota.app`.
-
 ### Windows
 
-El instalador (`Mascota_x.y.z_x64-setup.exe`) se instala solo para tu usuario,
-sin permisos de administrador, y no descarga nada: usa el WebView2 que ya trae
-Windows 11 y casi todos los Windows 10. Si el equipo no lo tiene (algunos
-Windows 10 antiguos o de tipo LTSC), la app lo dice al abrirse; instala
-«Microsoft Edge WebView2 Runtime» desde la web de Microsoft y vuelve a abrirla.
+En un equipo con Windows:
 
-No se puede generar desde macOS. Sale de:
+```sh
+git clone https://github.com/Yotfil/pet-nvim.git
+cd pet-nvim
+pnpm install
+pnpm tauri build
+```
 
-- **GitHub Actions**: sube el proyecto a un repositorio; el flujo
-  `.github/workflows/ci.yml` compila en macOS y en Windows y deja los
-  instaladores como artefactos de la ejecución.
-- **Un equipo con Windows**: `pnpm install` y `pnpm tauri build` (necesita
-  Rust, Node, pnpm y las «Build Tools» de Visual Studio).
+El instalador queda en `src-tauri\target\release\bundle\nsis\` (no se puede
+generar desde macOS). Se instala solo para tu usuario, sin permisos de
+administrador, y no descarga nada: usa el WebView2 que ya trae Windows 11 y casi
+todos los Windows 10. Si el equipo no lo tiene (algunos Windows 10 antiguos o
+de tipo LTSC), la app lo dice al abrirse; instala «Microsoft Edge WebView2
+Runtime» desde la web de Microsoft y vuelve a abrirla.
 
-Como no está firmado, SmartScreen avisará la primera vez: «Más información» →
-«Ejecutar de todas formas».
+> **Estado en Windows:** el código específico de Windows compila y sus pruebas
+> unitarias pasan en el CI, pero nadie ha usado todavía la app en un Windows real.
+> El foco al abrir y cerrar la caja y el icono de la bandeja están sin probar.
 
-> **Estado en Windows:** el código específico de Windows compila, pero no se ha
-> ejecutado nunca en un Windows real. El foco al abrir y cerrar la caja y el
-> icono de la bandeja están sin probar hasta que alguien lo haga (tarea 9.4).
+### Instalador ya compilado
+
+Cada cambio en `main` se compila en GitHub Actions para macOS (universal) y
+para Windows. En la pestaña
+[Actions](https://github.com/Yotfil/pet-nvim/actions) del repositorio, abre la
+última ejecución en verde y descarga `mascota-macOS` o `mascota-Windows` (hace
+falta haber iniciado sesión en GitHub; se conservan 14 días).
+
+Ninguno de los dos está firmado con un certificado de pago, así que el sistema
+avisará la primera vez:
+
+- **macOS**: la app lleva solo una firma local («ad hoc»). Ábrela, ve a
+  *Ajustes del Sistema → Privacidad y seguridad* y pulsa «Abrir igualmente», o
+  quítale la marca de descarga con
+  `xattr -dr com.apple.quarantine /Applications/Mascota.app`. Una copia
+  compilada en tu propia máquina se abre sin avisos.
+- **Windows**: SmartScreen → «Más información» → «Ejecutar de todas formas».
 
 ## Tus archivos
 
@@ -103,6 +147,13 @@ Todo lo que la mascota lee y escribe está en una carpeta:
 
 Los dos primeros se crean la primera vez con el contenido inicial y **nunca se
 sobrescriben**. Puedes borrar cualquiera: se vuelve a crear.
+
+**El diccionario inicial es un ejemplo, no un estándar.** Recoge el Vim
+esencial, los atajos de [LazyVim](https://www.lazyvim.org) con sus plugins más
+habituales y unos pocos atajos propios del autor (los ★). Sirve tal cual para
+el Vim básico y como punto de partida para lo demás: quita lo que no uses,
+añade lo tuyo y deja que [`--verificar`](#verificar-el-diccionario-contra-neovim)
+te diga qué no coincide con tu Neovim.
 
 ### `atajos.toml`
 
@@ -231,7 +282,8 @@ plugin, un origen o una librería de red, fallan.
 ### Revisión sobre la app compilada
 
 Hecha el 2026-11-14 en macOS 27.2 (Apple Silicon) sobre `Mascota.app` compilada
-en modo final, con la app 11 minutos abierta:
+en modo final, con la app 11 minutos abierta, y repetida el 2026-12-02 en lo
+que toca a red, dependencias y firma:
 
 | Qué se miró | Cómo | Resultado |
 |---|---|---|
@@ -241,7 +293,7 @@ en modo final, con la app 11 minutos abierta:
 | Permisos | `codesign --entitlements`, `Info.plist` | Sin *entitlements* y sin ninguna clave de permiso |
 | APIs sensibles en el binario | Símbolos importados | Solo el atajo global y «segundos desde la última entrada» (ver nota) |
 | Librerías de red en el binario | `cargo tree` por destino (prueba automática) | Ninguna |
-| Vulnerabilidades conocidas | `cargo audit`, `pnpm audit` | Ninguna (dos avisos de mantenimiento en dependencias que solo se usan en Linux) |
+| Vulnerabilidades conocidas | `cargo audit`, `pnpm audit` | Ninguna (quedan avisos de mantenimiento, no de seguridad, casi todos en dependencias que solo se usan en Linux) |
 | Ganchos de prueba | Cadenas del binario | La autoprueba y `MASCOTA_CARPETA` no existen en la compilación final |
 
 Nota: la librería del atajo global incluye código para vigilar teclas
@@ -264,7 +316,7 @@ Misma sesión, tras 10 minutos sin tocarla (el perro sigue animado):
 | WebKit: gráficos | 27 MB residentes | 0,4 % |
 | WebKit: red (sin conexiones) | 11 MB residentes | 0 % |
 
-La app ocupa 4,4 MB en disco. El consumo de CPU en reposo es el de la animación
+La app ocupa 4,4 MB en disco (9,5 MB la universal). El consumo de CPU en reposo es el de la animación
 del perro; con «reducir movimiento» activado en el sistema, la animación se
 detiene.
 
@@ -312,7 +364,7 @@ pnpm tauri dev                   # la app, recargando al editar
 pnpm test                        # lint + pruebas web + pruebas Rust + auditorías
 pnpm test:local                  # lo mismo sin las auditorías (no necesita red)
 pnpm tauri build --bundles app   # Mascota.app en src-tauri/target/release/bundle/macos/
-pnpm empaquetar:mac              # Mascota.app universal y sin rutas personales, para otro Mac
+pnpm empaquetar:mac              # Mascota.app universal y sin rutas personales, para repartirla
 ```
 
 `pnpm auditar` necesita `cargo install cargo-audit --locked`.
