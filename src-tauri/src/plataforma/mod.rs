@@ -43,7 +43,7 @@ pub trait Plataforma: Send + Sync {
     fn icono_bandeja_monocromo(&self) -> bool;
 
     /// Abre un archivo de texto con el editor por defecto del sistema. Solo
-    /// se usa con el diccionario, desde el menú.
+    /// se usa con el diccionario y la lista del shell, desde el menú.
     fn abrir_en_editor(&self, ruta: &Path) -> Result<(), String>;
 
     /// Conecta la salida del proceso a la terminal desde la que se lanzó

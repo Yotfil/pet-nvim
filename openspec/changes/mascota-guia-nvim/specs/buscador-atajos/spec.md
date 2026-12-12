@@ -33,7 +33,7 @@ Al pulsar `Esc`, la app MUST cerrar la caja y devolver el foco del teclado a la 
 - **THEN** la caja está vacía
 
 ### Requirement: Filtrar mientras se escribe
-La app MUST actualizar los resultados con cada pulsación, sin esperar a `Enter` y sin usar la red. Una entrada coincide cuando cada palabra de la consulta aparece como fragmento en el texto combinado de su acción, grupo, teclas y claves. La comparación MUST ignorar mayúsculas y tildes.
+La app MUST actualizar los resultados con cada pulsación, sin esperar a `Enter` y sin usar la red. La búsqueda MUST recorrer todas las listas del menú a la vez, sea cual sea la elegida. Una entrada coincide cuando cada palabra de la consulta aparece como fragmento en el texto combinado de su acción, grupo, teclas y claves. La comparación MUST ignorar mayúsculas y tildes.
 
 #### Scenario: Sinónimo en las claves
 - **WHEN** el usuario escribe `ocultar barra`
@@ -70,8 +70,27 @@ Cada resultado MUST mostrar las teclas, la acción y el grupo, y MUST distinguir
 - **WHEN** una consulta coincide con la acción de una entrada y solo con el nombre del grupo de otra
 - **THEN** la primera aparece antes que la segunda
 
+### Requirement: Menú de listas
+La caja MUST mostrar, encima del campo de búsqueda, un menú con una opción por lista (Neovim y Shell), con la elegida destacada. Con la caja vacía o viendo un grupo, las flechas ← → MUST cambiar de lista, dando la vuelta por los extremos, sin que el cursor de texto salga del campo; un clic en una opción MUST elegirla. Con una búsqueda escrita, ← → MUST mover el cursor por el texto. Los resultados de una búsqueda MUST poner primero los de la lista elegida y después los de las demás, y cada resultado MUST indicar de qué lista sale. La lista elegida MUST conservarse al cerrar y reabrir la caja mientras la app siga abierta.
+
+#### Scenario: Cambiar de lista con las flechas
+- **WHEN** el usuario abre la caja y pulsa →
+- **THEN** el menú destaca «Shell» y la caja muestra los grupos de los comandos del shell
+
+#### Scenario: Volver desde un grupo
+- **WHEN** el usuario está viendo un grupo del shell y pulsa ←
+- **THEN** ve los grupos de Neovim
+
+#### Scenario: La búsqueda mira en las dos listas
+- **WHEN** el usuario escribe `copiar` con «Neovim» elegida
+- **THEN** aparecen primero los atajos de Neovim para copiar y después los comandos del shell, entre ellos `cp origen destino`, cada uno con el nombre de su lista
+
+#### Scenario: Las flechas no interrumpen la escritura
+- **WHEN** el usuario ha escrito `copiar` y pulsa ←
+- **THEN** el cursor se mueve dentro del texto y la lista elegida no cambia
+
 ### Requirement: Lista de grupos
-Con la caja vacía o con la consulta `comandos`, la app MUST mostrar solo la lista de grupos del diccionario con el número de atajos de cada uno. Al elegir un grupo (flechas y `Enter`, o clic), MUST mostrar los atajos de ese grupo.
+Con la caja vacía o con la consulta `comandos`, la app MUST mostrar solo la lista de grupos de la lista elegida en el menú con el número de entradas de cada uno. Al elegir un grupo (flechas y `Enter`, o clic), MUST mostrar los atajos de ese grupo.
 
 #### Scenario: Ver los grupos
 - **WHEN** el usuario escribe `comandos`

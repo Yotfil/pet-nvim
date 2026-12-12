@@ -1,5 +1,6 @@
 //! Icono y menú en el área de iconos del sistema (barra de menús en macOS,
-//! bandeja en Windows): silenciar, ocultar, abrir el diccionario y salir.
+//! bandeja en Windows): silenciar, ocultar, abrir el diccionario o la lista de
+//! comandos del shell y salir.
 
 use std::sync::atomic::Ordering;
 
@@ -18,6 +19,7 @@ const SILENCIAR_MANANA: &str = "silenciar-manana";
 const REACTIVAR: &str = "reactivar";
 const ALTERNAR_MASCOTA: &str = "alternar-mascota";
 const ABRIR_DICCIONARIO: &str = "abrir-diccionario";
+const ABRIR_SHELL: &str = "abrir-shell";
 const SALIR: &str = "salir";
 
 fn construir(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
@@ -47,6 +49,11 @@ fn construir(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         )
         .item(
             &MenuItemBuilder::with_id(ABRIR_DICCIONARIO, textos::ABRIR_DICCIONARIO)
+                .enabled(estado.carpeta.is_some())
+                .build(app)?,
+        )
+        .item(
+            &MenuItemBuilder::with_id(ABRIR_SHELL, textos::ABRIR_SHELL)
                 .enabled(estado.carpeta.is_some())
                 .build(app)?,
         )
@@ -94,16 +101,23 @@ pub(crate) fn al_elegir(app: &AppHandle, opcion: &str) {
         }
         REACTIVAR => silenciar_hasta(app, None),
         ALTERNAR_MASCOTA => alternar_mascota(app),
-        ABRIR_DICCIONARIO => {
-            // Siempre el mismo archivo: el diccionario de la carpeta de configuración.
-            if let Some(carpeta) = &estado.carpeta {
-                estado.almacen.recargar_si_cambio();
-                if let Err(error) = estado.plataforma.abrir_en_editor(&carpeta.ruta(Archivo::Atajos)) {
-                    eprintln!("No se pudo abrir el diccionario: {error}");
-                }
-            }
-        }
+        // Cada opción abre siempre el mismo archivo de la carpeta de
+        // configuración: el archivo lo decide este código, nunca un dato.
+        ABRIR_DICCIONARIO => abrir_lista(&estado, Archivo::Atajos),
+        ABRIR_SHELL => abrir_lista(&estado, Archivo::Shell),
         SALIR => app.exit(0),
         _ => {}
+    }
+}
+
+/// Abre con el editor por defecto el archivo de una de las listas de la caja.
+fn abrir_lista(estado: &Estado, archivo: Archivo) {
+    let Some(carpeta) = &estado.carpeta else {
+        return;
+    };
+    // Lo crea con su contenido inicial si el usuario lo borró.
+    estado.almacen.recargar_si_cambio();
+    if let Err(error) = estado.plataforma.abrir_en_editor(&carpeta.ruta(archivo)) {
+        eprintln!("No se pudo abrir {}: {error}", archivo.nombre());
     }
 }

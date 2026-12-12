@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { buscar, normalizar, prepararIndice, verGrupo, type Vista } from "./buscar";
-import { leerDiccionarioInicial } from "./inicial.prueba";
-import type { Atajo } from "./tipos";
+import { leerDiccionarioInicial, leerShellInicial } from "./inicial.prueba";
+import type { Atajo, Lista } from "./tipos";
 
 function atajo(grupo: string, teclas: string, accion: string, claves: string[] = [], propio = false): Atajo {
   return { grupo, teclas, accion, claves, propio };
 }
 
-const EJEMPLO = prepararIndice([
+function lista(nombre: string, entradas: Atajo[]): Lista {
+  return { nombre, entradas, error: null };
+}
+
+const NEOVIM = [
   atajo("Moverte entre ventanas", "<leader> e", "Abrir o cerrar el explorador de archivos", ["barra", "lateral", "ocultar"]),
   atajo("Archivos y búsqueda", "<leader> bd", "Cerrar el archivo actual", ["buffer"]),
   atajo("Guardar y salir", "<leader> w", "Guardar", ["salvar"], true),
@@ -17,7 +21,18 @@ const EJEMPLO = prepararIndice([
   atajo("Navegación entre líneas", "gg", "Ir a la primera línea del archivo"),
   atajo("Navegación entre líneas", "G", "Ir a la última línea del archivo"),
   atajo("Edición", "Alt + j / Alt + k", "Mover la línea abajo / arriba", ["navegación rara entre líneas"]),
-]);
+];
+const SHELL = [
+  atajo("Moverte por carpetas", "cd ..", "Subir a la carpeta de arriba", ["volver"]),
+  atajo("Copiar, mover y borrar", "cp origen destino", "Copiar un archivo", ["duplicar"]),
+  atajo("Copiar, mover y borrar", "rm archivo", "Borrar un archivo para siempre", ["eliminar"]),
+  atajo("Edición", "tr a-z A-Z", "Cambiar unos caracteres por otros"),
+];
+
+/** Solo la lista de Neovim, como antes de que hubiera menú. */
+const EJEMPLO = prepararIndice([lista("Neovim", NEOVIM)]);
+/** Las dos listas del menú: Neovim (0) y Shell (1). */
+const DOS = prepararIndice([lista("Neovim", NEOVIM), lista("Shell", SHELL)]);
 
 function teclas(vista: Vista): string[] {
   if (vista.tipo !== "resultados") throw new Error(`Se esperaban resultados y hay: ${vista.tipo}`);
@@ -115,15 +130,69 @@ describe("búsqueda sin resultado", () => {
   });
 
   it("con el diccionario vacío no hay grupos ni resultados", () => {
-    const vacio = prepararIndice([]);
-    expect(buscar("", vacio)).toEqual({ tipo: "grupos", grupos: [] });
-    expect(buscar("algo", vacio)).toEqual({ tipo: "vacio" });
+    for (const vacio of [prepararIndice([]), prepararIndice([lista("Neovim", [])])]) {
+      expect(buscar("", vacio)).toEqual({ tipo: "grupos", grupos: [] });
+      expect(buscar("algo", vacio)).toEqual({ tipo: "vacio" });
+    }
+  });
+});
+
+describe("dos listas: Neovim y Shell", () => {
+  function deLista(vista: Vista): string[] {
+    if (vista.tipo !== "resultados") throw new Error(`Se esperaban resultados y hay: ${vista.tipo}`);
+    return vista.atajos.map((a) => `${a.lista}: ${a.teclas}`);
+  }
+
+  it("la búsqueda mira en las dos, esté activa la que esté", () => {
+    expect(deLista(buscar("archivo", DOS, 0))).toEqual([
+      "Neovim: <leader> e",
+      "Neovim: <leader> bd",
+      "Neovim: gg",
+      "Neovim: G",
+      "Shell: cp origen destino",
+      "Shell: rm archivo",
+    ]);
+    expect(deLista(buscar("eliminar", DOS, 0))).toEqual(["Shell: rm archivo"]);
+    expect(deLista(buscar("pestaña", DOS, 1))).toEqual(["Neovim: te", "Neovim: tw"]);
+  });
+
+  it("pone primero los resultados de la lista activa", () => {
+    expect(deLista(buscar("archivo", DOS, 1)).slice(0, 2)).toEqual(["Shell: cp origen destino", "Shell: rm archivo"]);
+    expect(teclas(buscar("archivo", DOS, 1)).sort()).toEqual(teclas(buscar("archivo", DOS, 0)).sort());
+  });
+
+  it("dentro de cada lista, la coincidencia directa va antes que la que es solo por el grupo", () => {
+    // «copiar» está en la acción de cp y solo en el grupo de rm.
+    expect(deLista(buscar("copiar", DOS, 0))).toEqual(["Shell: cp origen destino", "Shell: rm archivo"]);
+  });
+
+  it("con la caja vacía muestra los grupos de la lista activa", () => {
+    expect(buscar("", DOS, 0)).toEqual(buscar("", EJEMPLO));
+    expect(buscar("comandos", DOS, 1)).toEqual({
+      tipo: "grupos",
+      grupos: [
+        { nombre: "Moverte por carpetas", total: 1 },
+        { nombre: "Copiar, mover y borrar", total: 2 },
+        { nombre: "Edición", total: 1 },
+      ],
+    });
+  });
+
+  it("un grupo se abre en la lista activa, aunque la otra tenga uno con el mismo nombre", () => {
+    expect(deLista(verGrupo("Edición", DOS, 0))).toEqual(["Neovim: Alt + j / Alt + k"]);
+    expect(deLista(verGrupo("Edición", DOS, 1))).toEqual(["Shell: tr a-z A-Z"]);
+    expect(verGrupo("Pestañas", DOS, 1)).toEqual({ tipo: "vacio" });
+  });
+
+  it("una lista que no existe no rompe nada", () => {
+    expect(buscar("", DOS, 7)).toEqual({ tipo: "grupos", grupos: [] });
+    expect(teclas(buscar("eliminar", DOS, 7))).toEqual(["rm archivo"]);
   });
 });
 
 describe("el diccionario inicial responde a los ejemplos del usuario", () => {
   const inicial = leerDiccionarioInicial();
-  const indice = prepararIndice(inicial);
+  const indice = prepararIndice([lista("Neovim", inicial)]);
 
   it("tiene entre 250 y 300 entradas", () => {
     expect(inicial.length).toBeGreaterThanOrEqual(250);
@@ -183,5 +252,47 @@ describe("el diccionario inicial responde a los ejemplos del usuario", () => {
     for (const a of inicial) {
       expect(a.grupo && a.teclas && a.accion, JSON.stringify(a)).toBeTruthy();
     }
+  });
+});
+
+describe("la lista inicial del shell", () => {
+  const shell = leerShellInicial();
+  const indice = prepararIndice([lista("Neovim", leerDiccionarioInicial()), lista("Shell", shell)]);
+
+  function comandos(consulta: string): string[] {
+    const vista = buscar(consulta, indice, 1);
+    if (vista.tipo !== "resultados") throw new Error(`«${consulta}» no devuelve nada`);
+    return vista.atajos.filter((a) => a.lista === "Shell").map((a) => a.teclas);
+  }
+
+  it("todas las entradas tienen grupo, comando y acción", () => {
+    expect(shell.length).toBeGreaterThanOrEqual(100);
+    for (const a of shell) {
+      expect(a.grupo && a.teclas && a.accion, JSON.stringify(a)).toBeTruthy();
+    }
+  });
+
+  it("se encuentra por el comando y por lo que hace", () => {
+    expect(comandos("grep")).toContain("grep -i palabra archivo");
+    expect(comandos("borrar carpeta")).toEqual(expect.arrayContaining(["rm -r carpeta", "rmdir carpeta"]));
+    expect(comandos("ordenar")[0]).toBe("sort archivo");
+  });
+
+  it("se encuentra por sinónimos que no están en la acción", () => {
+    expect(comandos("renombrar")).toContain("mv viejo nuevo");
+    expect(comandos("duplicar")).toContain("cp origen destino");
+    expect(comandos("permission denied")).toContain("chmod +x archivo");
+    expect(comandos("dónde estoy")).toContain("pwd");
+    expect(comandos("pipe")).toContain("a | b");
+    expect(comandos("mi ip")).toContain("ip a");
+  });
+
+  it("una misma consulta devuelve atajos de Neovim y comandos del shell", () => {
+    const vista = buscar("copiar", indice, 0);
+    if (vista.tipo !== "resultados") throw new Error("sin resultados");
+    const listas = vista.atajos.map((a) => a.lista);
+    expect(new Set(listas)).toEqual(new Set(["Neovim", "Shell"]));
+    expect(listas.lastIndexOf("Neovim")).toBeLessThan(listas.indexOf("Shell"));
+    expect(vista.atajos.map((a) => a.teclas)).toContain("cp origen destino");
   });
 });

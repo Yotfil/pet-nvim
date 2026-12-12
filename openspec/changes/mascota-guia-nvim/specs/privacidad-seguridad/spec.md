@@ -18,7 +18,7 @@ La app MUST NOT abrir ninguna conexión de red, ni saliente ni entrante: sin tel
 - **THEN** todos sus recursos se cargan desde el propio paquete de la app y la política de contenido bloquea cualquier origen externo
 
 ### Requirement: Archivos solo en su carpeta
-La app con ventana MUST leer y escribir únicamente dentro de su carpeta de configuración (diccionario, frases, registro de búsquedas sin resultado y estado). MUST NOT leer ni escribir ningún otro archivo del usuario. La interfaz MUST NOT tener acceso directo al sistema de archivos: solo puede pedir las operaciones concretas que la app define, y ninguna de ellas acepta una ruta elegida por la interfaz. La única excepción es la carpeta de caché que el motor web del sistema crea para la app; la app MUST NOT guardar datos propios en ella (sin almacenamiento del navegador ni cookies).
+La app con ventana MUST leer y escribir únicamente dentro de su carpeta de configuración (diccionario, lista de comandos del shell, frases, registro de búsquedas sin resultado y estado). MUST NOT leer ni escribir ningún otro archivo del usuario. La interfaz MUST NOT tener acceso directo al sistema de archivos: solo puede pedir las operaciones concretas que la app define, y ninguna de ellas acepta una ruta elegida por la interfaz. La única excepción es la carpeta de caché que el motor web del sistema crea para la app; la app MUST NOT guardar datos propios en ella (sin almacenamiento del navegador ni cookies).
 
 #### Scenario: Nada fuera de la carpeta
 - **WHEN** se usan todas las funciones de la app con ventana
@@ -33,11 +33,15 @@ La app con ventana MUST leer y escribir únicamente dentro de su carpeta de conf
 - **THEN** ninguna recibe una ruta de archivo, una orden a ejecutar o una dirección como parámetro
 
 ### Requirement: Sin ejecutar otros programas desde la app con ventana
-La app con ventana MUST NOT ejecutar otros programas ni órdenes del sistema, con una única excepción: abrir su propio archivo de diccionario con el editor por defecto cuando el usuario lo pide desde el menú. El modo de verificación, invocado a mano por el usuario, MUST ejecutar únicamente `nvim` con argumentos fijos, sin pasar por un intérprete de órdenes, y MUST limitarse a leer.
+La app con ventana MUST NOT ejecutar otros programas ni órdenes del sistema, con una única excepción: abrir uno de sus dos archivos de listas (el diccionario de atajos o la lista de comandos del shell) con el editor por defecto cuando el usuario lo pide desde el menú. Qué archivo se abre MUST decidirlo la opción elegida, nunca un dato. El modo de verificación, invocado a mano por el usuario, MUST ejecutar únicamente `nvim` con argumentos fijos, sin pasar por un intérprete de órdenes, y MUST limitarse a leer.
 
 #### Scenario: Abrir el diccionario
 - **WHEN** el usuario elige "Abrir diccionario" en el menú
 - **THEN** se abre exactamente el archivo de diccionario de la carpeta de configuración y nada más
+
+#### Scenario: Abrir los comandos del shell
+- **WHEN** el usuario elige "Abrir comandos del shell" en el menú
+- **THEN** se abre exactamente `shell.toml` de la carpeta de configuración y nada más
 
 #### Scenario: La verificación no modifica nada
 - **WHEN** el usuario ejecuta la verificación

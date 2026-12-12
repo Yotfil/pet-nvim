@@ -3,7 +3,9 @@
 Una mascota de escritorio (un perro en pixel art) que vive en una esquina de la
 pantalla y te dice los atajos de Neovim cuando se los pides. Pulsas
 **Ctrl + Shift + Espacio**, escribes un par de palabras («ocultar barra»,
-«navegación entre líneas») y responde al instante, sin red.
+«navegación entre líneas») y responde al instante, sin red. También lleva una
+segunda lista con los comandos del shell (`ls`, `grep`, `find`, `curl`…), y la
+búsqueda mira en las dos a la vez.
 
 Funciona en macOS y está preparada para Windows (ver [Windows](#windows)).
 
@@ -32,16 +34,22 @@ llevas mucho rato sin parar.
 | Haces | Pasa |
 |---|---|
 | Ctrl + Shift + Espacio | Se abre la caja de búsqueda junto al perro, con el cursor dentro |
-| Escribes | Filtra mientras escribes; ignora tildes y mayúsculas |
+| Escribes | Filtra mientras escribes, en las dos listas a la vez; ignora tildes y mayúsculas |
 | Caja vacía, o `comandos` | Lista de grupos; ↑ ↓ y Enter (o clic) para ver los atajos de uno |
+| ← → con la caja vacía o viendo un grupo (o clic en el menú) | Cambia de lista: **Neovim** o **Shell** |
 | Esc, o el atajo otra vez | Se cierra y el teclado vuelve a donde estabas |
 | Arrastras el perro | Se queda donde lo sueltes, también tras reiniciar |
 | Clic en el perro | Reacciona |
-| Icono de la barra de menús | Silenciar 1 hora / hasta mañana, ocultar la mascota, abrir el diccionario, salir |
+| Icono de la barra de menús | Silenciar 1 hora / hasta mañana, ocultar la mascota, abrir el diccionario o los comandos del shell, salir |
 
 Los atajos marcados con ★ son los propios de quien usa el diccionario (los que
 definió en su configuración), para distinguirlos de los que trae Neovim o una
 distribución como LazyVim.
+
+El menú de arriba de la caja elige la lista cuyos grupos ves. La búsqueda no
+depende de él: siempre recorre las dos listas, pone primero los resultados de
+la que está elegida y dice de cuál sale cada uno. Con una búsqueda escrita,
+← → mueven el cursor por el texto, como en cualquier campo.
 
 Si buscas algo que no está, queda anotado en `sin-resultado.log`: es la lista
 de sinónimos que le faltan al diccionario.
@@ -162,13 +170,14 @@ Todo lo que la mascota lee y escribe está en una carpeta:
 
 | Archivo | Qué es |
 |---|---|
-| `atajos.toml` | El diccionario. Lo editas tú |
+| `atajos.toml` | El diccionario de atajos de Neovim (la lista «Neovim»). Lo editas tú |
+| `shell.toml` | Los comandos del shell (la lista «Shell»). Lo editas tú |
 | `frases.toml` | Las frases de la mascota. Lo editas tú |
 | `sin-resultado.log` | Búsquedas que no encontraron nada (fecha y consulta) |
 | `estado.json` | Posición, silencio y atajo global |
 | `mascota.lock` | Vacío. Marca que la mascota está abierta, para que no se abra dos veces |
 
-Los dos primeros se crean la primera vez con el contenido inicial y **nunca se
+Los tres primeros se crean la primera vez con el contenido inicial y **nunca se
 sobrescriben**. Puedes borrar cualquiera: se vuelve a crear.
 
 **El diccionario inicial es un ejemplo, no un estándar.** Recoge el Vim
@@ -206,6 +215,29 @@ desc   = ["Explorer Snacks (root dir)"]              # descripción de Neovim da
 - Máximo 1 MB.
 
 Se abre desde el menú («Abrir diccionario») con tu editor de texto por defecto.
+
+### `shell.toml`
+
+La lista «Shell»: los comandos de la terminal, con el mismo formato que
+`atajos.toml`. En `teclas` va el comando tal como se escribe.
+
+```toml
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "mv viejo nuevo"
+accion = "Renombrar un archivo o una carpeta"
+claves = ["cambiar el nombre", "rename"]
+```
+
+La lista inicial trae unos 130 comandos básicos de Linux (casi todos valen
+también en macOS): moverse por carpetas, ver y crear archivos, `grep`, `find`, tuberías, permisos, red y
+`curl`. Añade tus alias y tus comandos de cada día (con `propio = true` salen
+con ★). Se recarga y avisa de los errores igual que `atajos.toml`, y un error
+en un archivo no afecta a la otra lista. `--verificar` no la mira: solo
+comprueba los atajos de Neovim.
+
+Se abre desde el menú («Abrir comandos del shell») con tu editor de texto por
+defecto.
 
 ### `frases.toml`
 
@@ -273,8 +305,9 @@ Está pensada para estar abierta toda la jornada sin ser un riesgo.
   (lo registra el sistema) y, para saber si llevas mucho rato sin pausa,
   pregunta al sistema *cuánto hace* de la última pulsación, no cuál fue.
 - **Portapapeles y otras ventanas**: no los lee.
-- **Otros programas**: la app con ventana no ejecuta ninguno, salvo abrir su
-  propio `atajos.toml` con el editor por defecto cuando lo pides en el menú.
+- **Otros programas**: la app con ventana no ejecuta ninguno, salvo abrir sus
+  propios `atajos.toml` y `shell.toml` con el editor por defecto cuando lo
+  pides en el menú.
 
 **Sí hace:**
 

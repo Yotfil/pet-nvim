@@ -14,6 +14,7 @@ pub const LIMITE_BYTES: u64 = 1024 * 1024;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Archivo {
     Atajos,
+    Shell,
     Frases,
     SinResultado,
     Estado,
@@ -21,8 +22,9 @@ pub enum Archivo {
 
 impl Archivo {
     #[cfg(test)]
-    pub const TODOS: [Archivo; 4] = [
+    pub const TODOS: [Archivo; 5] = [
         Archivo::Atajos,
+        Archivo::Shell,
         Archivo::Frases,
         Archivo::SinResultado,
         Archivo::Estado,
@@ -31,6 +33,7 @@ impl Archivo {
     pub const fn nombre(self) -> &'static str {
         match self {
             Archivo::Atajos => "atajos.toml",
+            Archivo::Shell => "shell.toml",
             Archivo::Frases => "frases.toml",
             Archivo::SinResultado => "sin-resultado.log",
             Archivo::Estado => "estado.json",

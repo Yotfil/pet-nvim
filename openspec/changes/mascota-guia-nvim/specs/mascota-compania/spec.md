@@ -77,7 +77,7 @@ Las frases MUST leerse de un archivo de texto en la carpeta de configuración de
 - **THEN** esa frase puede aparecer cuando salte ese disparador
 
 ### Requirement: Menú en el área de iconos del sistema
-La app MUST mostrar un icono en la barra de menús de macOS y en la bandeja del sistema de Windows con las opciones: silenciar 1 hora, silenciar hasta mañana, reactivar (solo cuando está silenciada), ocultar o mostrar la mascota, abrir el diccionario en el editor por defecto, y salir.
+La app MUST mostrar un icono en la barra de menús de macOS y en la bandeja del sistema de Windows con las opciones: silenciar 1 hora, silenciar hasta mañana, reactivar (solo cuando está silenciada), ocultar o mostrar la mascota, abrir el diccionario en el editor por defecto, abrir la lista de comandos del shell en el editor por defecto, y salir.
 
 #### Scenario: Silenciar una hora
 - **WHEN** el usuario elige "Silenciar 1 hora"

@@ -1,5 +1,6 @@
-//! El diccionario en memoria: lo crea la primera vez, lo carga y lo vuelve a
-//! leer cuando el archivo cambia, conservando la última versión válida.
+//! Las listas de la caja en memoria (los atajos de Neovim y los comandos del
+//! shell): las crea la primera vez, las carga y las vuelve a leer cuando su
+//! archivo cambia, conservando de cada una la última versión válida.
 
 use std::sync::Mutex;
 use std::time::SystemTime;
@@ -9,42 +10,67 @@ use serde::Serialize;
 use crate::archivos::{Archivo, Carpeta};
 use crate::nucleo::diccionario::{interpretar, Atajo};
 
-/// Diccionario inicial, embebido en el binario.
+/// Diccionario inicial de atajos de Neovim, embebido en el binario.
 pub const DICCIONARIO_INICIAL: &str = include_str!("../recursos/atajos.toml");
+/// Lista inicial de comandos del shell, embebida en el binario.
+pub const SHELL_INICIAL: &str = include_str!("../recursos/shell.toml");
 
-/// Lo que recibe la interfaz.
-#[derive(Clone, Debug, Default, PartialEq, Serialize)]
-pub struct Diccionario {
+/// Las listas, en el orden del menú de la caja: nombre, archivo y contenido
+/// inicial. Todas tienen el mismo formato.
+const LISTAS: [(&str, Archivo, &str); 2] = [
+    ("Neovim", Archivo::Atajos, DICCIONARIO_INICIAL),
+    ("Shell", Archivo::Shell, SHELL_INICIAL),
+];
+
+/// Una lista del menú de la caja.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Lista {
+    pub nombre: &'static str,
     /// Última versión válida de las entradas.
     pub entradas: Vec<Atajo>,
     /// Problema del archivo actual, si lo hay, con su ubicación.
     pub error: Option<String>,
 }
 
-#[derive(Default)]
+/// Lo que recibe la interfaz.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Diccionario {
+    pub listas: Vec<Lista>,
+}
+
 struct Interno {
     diccionario: Diccionario,
-    huella: Option<(SystemTime, u64)>,
+    /// Fecha y tamaño de cada archivo la última vez que se leyó.
+    huellas: [Option<(SystemTime, u64)>; LISTAS.len()],
 }
 
 pub struct Almacen {
     /// `None` si el sistema no da una carpeta de configuración: entonces se
-    /// trabaja solo con el diccionario inicial, en memoria.
+    /// trabaja solo con el contenido inicial, en memoria.
     carpeta: Option<Carpeta>,
     interno: Mutex<Interno>,
 }
 
 impl Almacen {
     pub fn iniciar(carpeta: Option<Carpeta>) -> Self {
-        let almacen = Self { carpeta, interno: Mutex::new(Interno::default()) };
-        if almacen.carpeta.is_none() {
-            let mut interno = almacen.interno.lock().unwrap();
-            interno.diccionario.entradas = interpretar(DICCIONARIO_INICIAL).unwrap_or_default();
-            interno.diccionario.error =
-                Some("No se encontró la carpeta de configuración: se usa el diccionario inicial".into());
-        } else {
-            almacen.recargar_si_cambio();
+        let sin_carpeta = carpeta.is_none();
+        let mut listas: Vec<Lista> = LISTAS
+            .iter()
+            .map(|&(nombre, _, inicial)| Lista {
+                nombre,
+                entradas: if sin_carpeta { interpretar(inicial).unwrap_or_default() } else { Vec::new() },
+                error: None,
+            })
+            .collect();
+        if sin_carpeta {
+            listas[0].error =
+                Some("No se encontró la carpeta de configuración: se usa el contenido inicial".into());
         }
+        let almacen = Self {
+            carpeta,
+            interno: Mutex::new(Interno { diccionario: Diccionario { listas }, huellas: [None; LISTAS.len()] }),
+        };
+        almacen.recargar_si_cambio();
         almacen
     }
 
@@ -52,42 +78,47 @@ impl Almacen {
         self.interno.lock().unwrap().diccionario.clone()
     }
 
-    /// Vuelve a leer el archivo si cambió desde la última vez (o si falta: lo
-    /// crea con el diccionario inicial). Devuelve `true` si lo que ve la
+    /// Vuelve a leer cada archivo que cambió desde la última vez (o que falta:
+    /// lo crea con su contenido inicial). Devuelve `true` si lo que ve la
     /// interfaz cambió.
     pub fn recargar_si_cambio(&self) -> bool {
         let Some(carpeta) = &self.carpeta else {
             return false;
         };
-        let mut interno = self.interno.lock().unwrap();
+        let mut cerrojo = self.interno.lock().unwrap();
+        let interno = &mut *cerrojo;
+        let mut cambio = false;
 
-        // Nunca pisa un archivo existente.
-        let creado = carpeta.crear_si_falta(Archivo::Atajos, DICCIONARIO_INICIAL);
-        let huella = carpeta.huella(Archivo::Atajos);
-        if huella.is_some() && huella == interno.huella {
-            return false;
-        }
+        for (indice, &(_, archivo, inicial)) in LISTAS.iter().enumerate() {
+            // Nunca pisa un archivo existente.
+            let creado = carpeta.crear_si_falta(archivo, inicial);
+            let huella = carpeta.huella(archivo);
+            if huella.is_some() && huella == interno.huellas[indice] {
+                continue;
+            }
 
-        let anterior = interno.diccionario.clone();
-        let leido = match creado {
-            Err(error) => Err(error.to_string()),
-            Ok(_) => match carpeta.leer(Archivo::Atajos) {
-                Ok(Some(texto)) => interpretar(&texto).map_err(|e| e.to_string()),
-                Ok(None) => Err(format!("no existe {}", Archivo::Atajos.nombre())),
+            let leido = match creado {
                 Err(error) => Err(error.to_string()),
-            },
-        };
-        match leido {
-            Ok(entradas) => {
-                interno.diccionario = Diccionario { entradas, error: None };
+                Ok(_) => match carpeta.leer(archivo) {
+                    Ok(Some(texto)) => interpretar(&texto).map_err(|e| e.to_string()),
+                    Ok(None) => Err(format!("no existe {}", archivo.nombre())),
+                    Err(error) => Err(error.to_string()),
+                },
+            };
+            let lista = &mut interno.diccionario.listas[indice];
+            let anterior = lista.clone();
+            match leido {
+                Ok(entradas) => {
+                    lista.entradas = entradas;
+                    lista.error = None;
+                }
+                // Se conserva la última versión válida y se expone el error.
+                Err(error) => lista.error = Some(format!("{}: {error}", archivo.nombre())),
             }
-            // Se conserva la última versión válida y se expone el error.
-            Err(error) => {
-                interno.diccionario.error = Some(format!("{}: {error}", Archivo::Atajos.nombre()));
-            }
+            interno.huellas[indice] = huella;
+            cambio |= *lista != anterior;
         }
-        interno.huella = huella;
-        interno.diccionario != anterior
+        cambio
     }
 }
 
@@ -98,14 +129,55 @@ mod pruebas {
 
     const VALIDO: &str = "[[atajo]]\ngrupo='Modos'\nteclas='v'\naccion='Modo visual'\n";
 
+    fn neovim(almacen: &Almacen) -> Lista {
+        almacen.diccionario().listas[0].clone()
+    }
+
+    fn shell(almacen: &Almacen) -> Lista {
+        almacen.diccionario().listas[1].clone()
+    }
+
     #[test]
     fn el_primer_arranque_crea_el_archivo_con_el_diccionario_inicial() {
         let t = Temporal::nueva();
         let almacen = Almacen::iniciar(Some(t.0.clone()));
         assert_eq!(t.0.leer(Archivo::Atajos).unwrap().unwrap(), DICCIONARIO_INICIAL);
-        let d = almacen.diccionario();
+        let d = neovim(&almacen);
         assert!(d.error.is_none());
         assert!(d.entradas.len() >= 120);
+        assert_eq!(t.0.leer(Archivo::Shell).unwrap().unwrap(), SHELL_INICIAL);
+        assert!(shell(&almacen).error.is_none());
+        assert!(shell(&almacen).entradas.len() >= 100);
+    }
+
+    #[test]
+    fn las_listas_son_neovim_y_shell_en_ese_orden() {
+        let nombres: Vec<_> = Almacen::iniciar(None).diccionario().listas.into_iter().map(|l| l.nombre).collect();
+        assert_eq!(nombres, ["Neovim", "Shell"]);
+    }
+
+    #[test]
+    fn cada_lista_se_recarga_y_falla_por_separado() {
+        let t = Temporal::nueva();
+        t.0.escribir(Archivo::Atajos, VALIDO).unwrap();
+        t.0.escribir(Archivo::Shell, VALIDO).unwrap();
+        let almacen = Almacen::iniciar(Some(t.0.clone()));
+        assert_eq!((neovim(&almacen).entradas.len(), shell(&almacen).entradas.len()), (1, 1));
+
+        let roto = format!("{VALIDO}\n[[atajo]]\ngrupo='Modos'\nteclas='V\n");
+        t.0.escribir(Archivo::Shell, &roto).unwrap();
+        assert!(almacen.recargar_si_cambio());
+        assert!(neovim(&almacen).error.is_none(), "el error de una lista no salpica a la otra");
+        let error = shell(&almacen).error.unwrap();
+        assert!(error.contains("shell.toml") && error.contains("línea 8"), "{error}");
+        assert_eq!(shell(&almacen).entradas.len(), 1, "sigue la última versión válida");
+
+        let editado = format!("{VALIDO}\n[[atajo]]\ngrupo='Archivos'\nteclas='ls'\naccion='Listar'\n");
+        t.0.escribir(Archivo::Shell, &editado).unwrap();
+        assert!(almacen.recargar_si_cambio());
+        assert_eq!(shell(&almacen).entradas.len(), 2);
+        assert!(shell(&almacen).error.is_none());
+        assert!(!almacen.recargar_si_cambio(), "sin cambios no se recarga");
     }
 
     #[test]
@@ -114,7 +186,7 @@ mod pruebas {
         t.0.escribir(Archivo::Atajos, VALIDO).unwrap();
         let almacen = Almacen::iniciar(Some(t.0.clone()));
         assert_eq!(t.0.leer(Archivo::Atajos).unwrap().unwrap(), VALIDO);
-        assert_eq!(almacen.diccionario().entradas.len(), 1);
+        assert_eq!(neovim(&almacen).entradas.len(), 1);
     }
 
     #[test]
@@ -127,7 +199,7 @@ mod pruebas {
         let editado = VALIDO.replace("accion='Modo visual'", "accion='Modo visual'\nclaves=['panel']");
         t.0.escribir(Archivo::Atajos, &editado).unwrap();
         assert!(almacen.recargar_si_cambio());
-        let d = almacen.diccionario();
+        let d = neovim(&almacen);
         assert_eq!(d.entradas[0].claves, ["panel"]);
         assert!(d.error.is_none());
     }
@@ -141,7 +213,7 @@ mod pruebas {
         let roto = format!("{VALIDO}\n[[atajo]]\ngrupo='Modos'\nteclas='V\n");
         t.0.escribir(Archivo::Atajos, &roto).unwrap();
         assert!(almacen.recargar_si_cambio());
-        let d = almacen.diccionario();
+        let d = neovim(&almacen);
         assert_eq!(d.entradas.len(), 1, "sigue la última versión válida");
         let error = d.error.unwrap();
         assert!(error.contains("atajos.toml") && error.contains("línea 8"), "{error}");
@@ -149,7 +221,7 @@ mod pruebas {
 
         t.0.escribir(Archivo::Atajos, VALIDO).unwrap();
         assert!(almacen.recargar_si_cambio());
-        assert!(almacen.diccionario().error.is_none(), "al arreglarlo desaparece el aviso");
+        assert!(neovim(&almacen).error.is_none(), "al arreglarlo desaparece el aviso");
     }
 
     #[test]
@@ -157,7 +229,7 @@ mod pruebas {
         let t = Temporal::nueva();
         t.0.escribir(Archivo::Atajos, "esto no es toml [").unwrap();
         let almacen = Almacen::iniciar(Some(t.0.clone()));
-        let d = almacen.diccionario();
+        let d = neovim(&almacen);
         assert!(d.entradas.is_empty() && d.error.is_some());
         assert_eq!(t.0.leer(Archivo::Atajos).unwrap().unwrap(), "esto no es toml [");
     }
@@ -170,7 +242,7 @@ mod pruebas {
         let enorme = format!("{VALIDO}#{}\n", "x".repeat(1024 * 1024));
         t.0.escribir(Archivo::Atajos, &enorme).unwrap();
         assert!(almacen.recargar_si_cambio());
-        let d = almacen.diccionario();
+        let d = neovim(&almacen);
         assert_eq!(d.entradas.len(), 1);
         assert!(d.error.unwrap().contains("máximo"));
     }
@@ -182,13 +254,15 @@ mod pruebas {
         std::fs::remove_file(t.0.ruta(Archivo::Atajos)).unwrap();
         almacen.recargar_si_cambio();
         assert!(t.0.leer(Archivo::Atajos).unwrap().is_some());
-        assert!(almacen.diccionario().error.is_none());
+        assert!(neovim(&almacen).error.is_none());
     }
 
     #[test]
     fn sin_carpeta_se_usa_el_diccionario_inicial() {
-        let d = Almacen::iniciar(None).diccionario();
+        let almacen = Almacen::iniciar(None);
+        let d = neovim(&almacen);
         assert!(d.entradas.len() >= 120 && d.error.is_some());
+        assert!(shell(&almacen).entradas.len() >= 100 && shell(&almacen).error.is_none(), "un solo aviso");
     }
 
     // ── Contenido del diccionario inicial ──
@@ -314,6 +388,49 @@ mod pruebas {
         for teclas in ["gg", "G", "j / k", "u", "yy", "gd", "gr", "K", "<leader> ca", "<leader> cr"] {
             let e = entradas.iter().find(|e| e.teclas == teclas).unwrap();
             assert!(!e.mapeo, "{teclas} no debe verificarse");
+        }
+    }
+
+    // ── Contenido de la lista inicial del shell ──
+
+    #[test]
+    fn el_shell_inicial_es_valido_y_tiene_todos_sus_grupos() {
+        let entradas = interpretar(SHELL_INICIAL).expect("la lista inicial del shell debe ser válida");
+        assert!((100..=200).contains(&entradas.len()), "{} entradas", entradas.len());
+        let mut grupos: Vec<&str> = Vec::new();
+        for e in &entradas {
+            if !grupos.contains(&e.grupo.as_str()) {
+                grupos.push(&e.grupo);
+            }
+        }
+        assert_eq!(
+            grupos,
+            [
+                "Moverte por carpetas",
+                "Ver archivos",
+                "Crear archivos y carpetas",
+                "Copiar, mover y borrar",
+                "Comodines",
+                "Buscar texto (grep)",
+                "Buscar archivos (find)",
+                "Tuberías y redirección",
+                "Ordenar y contar",
+                "Permisos",
+                "Tu equipo y la red",
+                "Web (curl)",
+                "Columnas y texto (cut, awk, tr)",
+                "Ayuda, historial y teclas",
+            ]
+        );
+    }
+
+    #[test]
+    fn el_shell_inicial_no_repite_comandos_ni_tiene_mapeos_de_neovim() {
+        let entradas = interpretar(SHELL_INICIAL).unwrap();
+        for (i, e) in entradas.iter().enumerate() {
+            assert!(!entradas[..i].iter().any(|otra| otra.teclas == e.teclas), "repetido: {}", e.teclas);
+            assert!(!e.mapeo && e.nvim.is_empty() && !e.propio, "{}", e.teclas);
+            assert!(!e.claves.is_empty(), "sin sinónimos: {}", e.teclas);
         }
     }
 }

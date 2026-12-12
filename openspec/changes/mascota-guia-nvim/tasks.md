@@ -88,3 +88,13 @@
 - [x] 12.3 Avisar con un mensaje, en vez de abortar sin decir nada, cuando falta WebView2 o falla el arranque; abrir el Bloc de notas de reserva por su ruta completa; verificar que `cargo check --target x86_64-pc-windows-msvc` compila (ejecutarlo en Windows queda dentro de 9.4)
 - [x] 12.4 Guardar la posición con un único hilo de espera en lugar de uno por aviso de movimiento, aceptar el origen propio solo sin puerto y crear los archivos sin acceso para otros usuarios en macOS; verificar con `pnpm test:local` y con la autoprueba que lo creado queda con permisos 600
 - [ ] 12.5 En otro Mac, descargar el paquete universal y comprobar que macOS ofrece «Abrir igualmente» (y no «está dañada»), y arrastrar la mascota y reiniciar para ver que la posición se guarda; necesita a una persona
+
+## 13. Lista de comandos del shell y menú de listas (2026-12-12)
+
+- [x] 13.1 Añadir `shell.toml` a la lista cerrada de archivos y generalizar `almacen.rs` a varias listas (nombre, archivo y contenido inicial), cada una con su recarga y su error; verificar con pruebas sobre un directorio temporal que se crea si falta y que un error en una lista no afecta a la otra
+- [x] 13.2 Escribir la lista inicial del shell (131 comandos en 14 grupos, con claves) en `src-tauri/recursos/shell.toml`; verificar con pruebas que es válida, que no repite comandos y que los sinónimos de ejemplo (`renombrar`, `permission denied`, `mi ip`) encuentran su comando
+- [x] 13.3 Hacer que `buscar` y `verGrupo` reciban la lista activa: grupos de la activa y búsqueda en todas, con la activa primero; verificar con los escenarios de «Menú de listas» como pruebas de Vitest
+- [x] 13.4 Pintar el menú encima del campo, cambiar de lista con ← → (caja vacía o viendo un grupo) y con clic sin quitar el foco al campo, e indicar la lista de cada resultado; verificar con la autoprueba en la app real (paso 2b) y a la vista en el navegador con el puente simulado
+- [x] 13.5 Actualizar el README, `CLAUDE.md` y las specs
+- [x] 13.6 Añadir al menú del sistema «Abrir comandos del shell», que abre `shell.toml` igual que «Abrir diccionario» abre `atajos.toml` (ampliación de la excepción de procesos, autorizada por el usuario); usa la misma función de plataforma, sin código nuevo por sistema. Verificado que compila y que `pnpm test:local` pasa; falta elegir la opción a mano en la app y ver que se abre el archivo
+- [ ] 13.7 Usar el menú y la lista del shell en la app compilada durante una sesión de trabajo real y anotar en `sin-resultado.log` lo que no se encuentre; necesita a una persona

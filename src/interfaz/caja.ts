@@ -1,7 +1,7 @@
 // Caja de búsqueda: pinta lo que decide el núcleo (buscar.ts) y emite
 // intenciones. No sabe de Tauri ni de colores.
-import { buscar, prepararIndice, verGrupo, type Indice, type Vista } from "../nucleo/buscar";
-import type { Atajo, Diccionario } from "../nucleo/tipos";
+import { buscar, prepararIndice, verGrupo, type AtajoDeLista, type Indice, type Vista } from "../nucleo/buscar";
+import type { Diccionario } from "../nucleo/tipos";
 import { TEXTOS } from "../textos";
 import { elemento } from "./dom";
 
@@ -28,6 +28,13 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
   const caja = elemento("section", "caja");
   caja.hidden = true;
 
+  // Menú de listas (Neovim, Shell). Sus botones no reciben el foco: el
+  // teclado sigue siempre en el campo y el menú se recorre con ← →.
+  const menu = elemento("div", "menu");
+  menu.setAttribute("role", "tablist");
+  menu.setAttribute("aria-label", TEXTOS.menuEtiqueta);
+  menu.hidden = true;
+
   const campo = elemento("input", "caja__campo");
   campo.type = "text";
   campo.spellcheck = false;
@@ -50,11 +57,13 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
   const vacio = elemento("p", "caja__vacio");
   const pie = elemento("p", "caja__pie");
 
-  caja.append(campo, aviso, avisoFrases, titulo, lista, vacio, pie);
+  caja.append(menu, campo, aviso, avisoFrases, titulo, lista, vacio, pie);
   raiz.append(caja);
 
   let indice: Indice = prepararIndice([]);
   let abierta = false;
+  /** Lista elegida en el menú. Se conserva de una apertura a la siguiente. */
+  let activa = 0;
   /** Grupo elegido en la lista de grupos, o `null` si manda lo escrito. */
   let grupoElegido: string | null = null;
   let vista: Vista = { tipo: "grupos", grupos: [] };
@@ -62,7 +71,33 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
   /** Última consulta anotada en esta apertura, para no repetirla. */
   let ultimaAnotada = "";
 
-  function filaAtajo(atajo: Atajo, mostrarGrupo: boolean): HTMLLIElement {
+  function hayMenu(): boolean {
+    return indice.listas.length > 1;
+  }
+
+  /** Las flechas ← → cambian de lista salvo que haya una búsqueda escrita:
+   *  entonces mueven el cursor por el texto, como en cualquier campo. */
+  function flechasCambianLista(): boolean {
+    return hayMenu() && (grupoElegido !== null || campo.value.trim() === "");
+  }
+
+  function pintarMenu(): void {
+    const botones = indice.listas.map((deMenu, posicion) => {
+      const boton = elemento("button", "menu__opcion", deMenu.nombre);
+      boton.type = "button";
+      boton.tabIndex = -1;
+      boton.setAttribute("role", "tab");
+      boton.setAttribute("aria-selected", String(posicion === activa));
+      boton.addEventListener("mousedown", (evento) => evento.preventDefault());
+      boton.addEventListener("click", () => elegirLista(posicion));
+      return boton;
+    });
+    menu.replaceChildren(...botones);
+    menu.hidden = !hayMenu();
+    caja.dataset.lista = indice.listas[activa]?.nombre ?? "";
+  }
+
+  function filaAtajo(atajo: AtajoDeLista, mostrarGrupo: boolean): HTMLLIElement {
     const fila = elemento("li", atajo.propio ? "resultado resultado--propio" : "resultado");
     fila.setAttribute("role", "option");
     const teclas = elemento("span", "resultado__teclas", atajo.teclas);
@@ -73,7 +108,10 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
       teclas.prepend(marca);
     }
     fila.append(teclas, elemento("span", "resultado__accion", atajo.accion));
-    if (mostrarGrupo) fila.append(elemento("span", "resultado__grupo", atajo.grupo));
+    if (mostrarGrupo) {
+      const grupo = hayMenu() ? TEXTOS.grupoDeLista(atajo.lista, atajo.grupo) : atajo.grupo;
+      fila.append(elemento("span", "resultado__grupo", grupo));
+    }
     return fila;
   }
 
@@ -81,7 +119,7 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
     const filas: HTMLLIElement[] = [];
     titulo.hidden = true;
     vacio.hidden = true;
-    pie.textContent = TEXTOS.pieResultados;
+    let textoPie: string = TEXTOS.pieResultados;
 
     if (vista.tipo === "grupos") {
       if (vista.grupos.length === 0) {
@@ -90,14 +128,14 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
       } else {
         titulo.textContent = TEXTOS.tituloGrupos;
         titulo.hidden = false;
-        pie.textContent = TEXTOS.pieGrupos;
+        textoPie = TEXTOS.pieGrupos;
       }
       for (const grupo of vista.grupos) {
         const fila = elemento("li", "grupo");
         fila.setAttribute("role", "option");
         fila.append(
           elemento("span", "grupo__nombre", grupo.nombre),
-          elemento("span", "grupo__total", TEXTOS.totalAtajos(grupo.total)),
+          elemento("span", "grupo__total", String(grupo.total)),
         );
         fila.addEventListener("click", () => elegirGrupo(grupo.nombre));
         filas.push(fila);
@@ -114,6 +152,7 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
       vacio.hidden = false;
     }
 
+    pie.textContent = flechasCambianLista() ? TEXTOS.pieMenu + TEXTOS.separadorPie + textoPie : textoPie;
     seleccion = Math.min(seleccion, Math.max(filas.length - 1, 0));
     filas.forEach((fila, i) => fila.setAttribute("aria-selected", String(i === seleccion)));
     lista.replaceChildren(...filas);
@@ -124,7 +163,8 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
   }
 
   function recalcular(): void {
-    vista = grupoElegido !== null ? verGrupo(grupoElegido, indice) : buscar(campo.value, indice);
+    vista =
+      grupoElegido !== null ? verGrupo(grupoElegido, indice, activa) : buscar(campo.value, indice, activa);
     seleccion = 0;
     pintar();
   }
@@ -135,6 +175,21 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
     campo.focus();
     campo.select();
     recalcular();
+  }
+
+  /** Cambia de lista; el menú da la vuelta por los extremos. */
+  function elegirLista(posicion: number): void {
+    const total = indice.listas.length;
+    if (total < 2) return;
+    activa = (posicion + total) % total;
+    // Viendo un grupo, se vuelve a los grupos de la lista nueva.
+    if (grupoElegido !== null) {
+      grupoElegido = null;
+      campo.value = "";
+    }
+    pintarMenu();
+    recalcular();
+    campo.focus();
   }
 
   function moverSeleccion(paso: number): void {
@@ -174,6 +229,12 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
         evento.preventDefault();
         moverSeleccion(-1);
         break;
+      case "ArrowLeft":
+      case "ArrowRight":
+        if (!flechasCambianLista()) break;
+        evento.preventDefault();
+        elegirLista(activa + (evento.key === "ArrowRight" ? 1 : -1));
+        break;
       case "Enter": {
         evento.preventDefault();
         const grupo = vista.tipo === "grupos" ? vista.grupos[seleccion] : undefined;
@@ -204,10 +265,14 @@ export function montarCaja(raiz: HTMLElement, opciones: OpcionesCaja): Caja {
       opciones.alCambiarTamano();
     },
     ponerDiccionario(diccionario) {
-      indice = prepararIndice(diccionario.entradas);
-      aviso.hidden = diccionario.error === null;
-      aviso.textContent = diccionario.error === null ? "" : TEXTOS.errorDiccionario(diccionario.error);
-      raiz.dataset.entradas = String(diccionario.entradas.length);
+      indice = prepararIndice(diccionario.listas);
+      if (activa >= indice.listas.length) activa = 0;
+      // Un aviso por cada lista cuyo archivo tiene un problema.
+      const errores = diccionario.listas.flatMap((deMenu) => (deMenu.error === null ? [] : [deMenu.error]));
+      aviso.hidden = errores.length === 0;
+      aviso.textContent = errores.map(TEXTOS.errorDiccionario).join("\n");
+      raiz.dataset.entradas = String(indice.entradas.length);
+      pintarMenu();
       if (abierta) recalcular();
     },
     ponerAvisoFrases(detalle) {

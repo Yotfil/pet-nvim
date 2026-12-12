@@ -6,6 +6,7 @@ pub const REACTIVAR: &str = "Reactivar";
 pub const OCULTAR_MASCOTA: &str = "Ocultar mascota";
 pub const MOSTRAR_MASCOTA: &str = "Mostrar mascota";
 pub const ABRIR_DICCIONARIO: &str = "Abrir diccionario";
+pub const ABRIR_SHELL: &str = "Abrir comandos del shell";
 pub const SALIR: &str = "Salir";
 pub const DESCRIPCION_ICONO: &str = "Mascota";
 

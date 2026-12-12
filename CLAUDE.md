@@ -8,16 +8,18 @@ La conversación con el usuario es en español. El código, los nombres y los co
 
 Una mascota de escritorio (un perro en pixel art) para macOS, preparada para Windows, hecha con Tauri 2. Dos funciones, por orden de importancia:
 
-1. **Guía de Neovim.** Ctrl + Shift + Espacio abre una caja; el usuario escribe palabras clave y la mascota responde con los atajos relacionados, al instante y sin red. `comandos` (o la caja vacía) muestra los grupos.
+1. **Guía de Neovim y del shell.** Ctrl + Shift + Espacio abre una caja; el usuario escribe palabras clave y la mascota responde con los atajos relacionados, al instante y sin red. `comandos` (o la caja vacía) muestra los grupos. Hay dos listas, **Neovim** y **Shell**, en un menú encima del campo que se recorre con ← →; la búsqueda mira siempre en las dos.
 2. **Compañía.** Frases cómicas reactivas y espaciadas.
 
-El valor está en el diccionario (`atajos.toml`, editable a mano); la mascota es la interfaz. `README.md` explica el uso, los formatos de archivo y cómo cambiar el tema.
+El valor está en los diccionarios (`atajos.toml` y `shell.toml`, editables a mano); la mascota es la interfaz. `README.md` explica el uso, los formatos de archivo y cómo cambiar el tema.
 
 ## Estado
 
 Implementado el 2026-11-14 a partir del cambio de OpenSpec `openspec/changes/mascota-guia-nvim/` (propuesta, cuatro specs, diseño y tareas). Ese cambio es la fuente de verdad del comportamiento; `design.md` recoge además lo que cambió al implementar.
 
 Desde el 2026-12-02 está publicado en `github.com/Yotfil/pet-nvim` (público, licencia MIT). Cada subida a `main` pasa por el CI (`.github/workflows/ci.yml`), que prueba y compila en macOS y en Windows. Hay una versión preliminar, `v0.1.0`, publicada a mano con los instaladores que generó el CI; el README enlaza directamente a sus archivos, así que hay que actualizar esos enlaces en cada versión. Los commits llevan la dirección `noreply` de GitHub (configurada en este repositorio), no un correo personal.
+
+El 2026-12-12 se añadió la lista de comandos del shell y el menú de listas (grupo 13 de `tasks.md`; requisitos «Menú de listas» y «Lista de comandos del shell» en las specs). Probado con `pnpm test:local` y con la autoprueba; falta que una persona lo use en la app compilada.
 
 `tasks.md` dice qué está hecho. Las comprobaciones a mano en macOS (foco, transparencia, arrastre, menú y el recorrido final de la app compilada) se hicieron el 2026-11-26 y pasaron. **Lo único sin marcar necesita a una persona**, no más código:
 
@@ -71,11 +73,11 @@ Reparto Rust / web: la **búsqueda** (`src/nucleo/buscar.ts`) y el **motor de fr
 Piezas que hay que conocer para tocar algo:
 
 - `src/puente.ts` — único archivo web que importa Tauri. `puente-simulado.ts` es su doble para abrir la interfaz en un navegador con `pnpm dev`.
-- `src-tauri/src/archivos.rs` — única puerta a disco. Solo conoce los cuatro archivos del enum `Archivo`; ninguna función acepta una ruta. Límite de 1 MB.
+- `src-tauri/src/archivos.rs` — única puerta a disco. Solo conoce los cinco archivos del enum `Archivo`; ninguna función acepta una ruta. Límite de 1 MB.
 - `src-tauri/src/lib.rs` — composición, estado y las seis órdenes que la interfaz puede pedir.
 - `src-tauri/src/ventana.rs` + `nucleo/geometria.rs` — la ventana mide siempre lo visible y la mascota no se mueve de su sitio: en reposo la ventana **es** la mascota, y crece hacia donde haya hueco al abrir la caja o el bocadillo.
-- `src-tauri/src/almacen.rs` — diccionario en memoria; se relee al abrir la caja si el archivo cambió, conservando la última versión válida.
-- `src-tauri/recursos/` — lo que va embebido en el binario: diccionario y frases iniciales, y el script Lua de la verificación.
+- `src-tauri/src/almacen.rs` — las listas en memoria (la constante `LISTAS`: nombre del menú, archivo y contenido inicial); cada una se relee al abrir la caja si su archivo cambió, conservando su última versión válida. Añadir una lista es una línea ahí, una variante en `Archivo` y su archivo en `recursos/`: la interfaz pinta las que lleguen.
+- `src-tauri/recursos/` — lo que va embebido en el binario: las dos listas y las frases iniciales, y el script Lua de la verificación.
 
 Añadir una orden nueva para la interfaz exige tres sitios: `generate_handler!` en `lib.rs`, la lista de `build.rs` y el permiso `allow-…` en `src-tauri/capabilities/principal.json`. Es deliberado.
 
@@ -87,13 +89,15 @@ Decisiones del usuario; no relajarlas sin preguntarle.
 - **Sin permisos especiales** del sistema, y sin leer teclas, portapapeles ni otras ventanas.
 - **Archivos solo en su carpeta de configuración** (`~/.config/mascota/`, `%APPDATA%\mascota\`).
 - **La interfaz, encerrada**: CSP estricta sin `unsafe-inline`, navegación bloqueada, contenido pintado con `textContent` (nunca `innerHTML`), sin `localStorage` ni cookies.
-- **La app con ventana no ejecuta programas**, salvo abrir su `atajos.toml` desde el menú. `nvim` solo lo lanza `--verificar`.
+- **La app con ventana no ejecuta programas**, salvo abrir su `atajos.toml` o su `shell.toml` desde el menú (lo segundo lo autorizó el usuario el 2026-12-12). `nvim` solo lo lanza `--verificar`.
 - **Aspecto desacoplado** y **mismo comportamiento en Windows**.
 - **Pocas dependencias, con versión exacta.** Sin framework de interfaz.
 
 ## Cosas que no son evidentes
 
 - **La búsqueda literal no basta: hacen falta sinónimos.** El usuario piensa «barra lateral» y la acción dice «explorador de archivos». Por eso cada entrada tiene `claves`, y por eso existe `sin-resultado.log`.
+- **← → solo cambian de lista con la caja vacía o viendo un grupo.** Con una búsqueda escrita mueven el cursor, y no hace falta cambiar: los resultados salen de las dos listas, primero los de la activa. Los botones del menú no reciben el foco (`tabIndex = -1` y `mousedown` anulado): si lo recibieran, el teclado dejaría de entrar en el campo.
+- **`shell.toml` usa el formato de `atajos.toml`** (`[[atajo]]`, con el comando en `teclas`) para compartir parser, validación y avisos. `--verificar` sigue siendo solo de `atajos.toml`; el límite de 250–300 entradas de la spec también.
 - **Los ★ son los atajos de `~/.config/nvim/lua/config/keymaps.lua`**; el resto son los de LazyVim. La config de Neovim solo se lee, nunca se modifica.
 - **Los atajos de LSP (`gd`, `gr`, `K`, `<leader>ca`, `<leader>cr`) no se pueden verificar**: son locales al buffer y no existen sin un servidor conectado. Van sin `nvim`. Lo mismo vale para gitsigns (`]h`, `<leader>gh…`), los de un lenguaje (`<leader>cM`, `<leader>cv`), el autocompletado y las teclas de dentro del buscador, del explorador y de las listas de GitHub.
 - **El diccionario cubre los plugins instalados** (ampliado el 2026-11-26 a 290 entradas; la spec admite hasta 300). Si el usuario instala un plugin o un extra de LazyVim, hay que añadir sus atajos a mano: `--verificar` avisa de los que cambian o desaparecen, pero solo echa en falta los definidos en su propia config.

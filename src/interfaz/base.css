@@ -42,6 +42,26 @@ body {
   box-shadow: var(--caja-sombra);
 }
 
+/* Menú de listas: una opción por lista, a partes iguales. */
+.menu {
+  display: flex;
+  gap: var(--caja-separacion);
+}
+.menu__opcion {
+  flex: 1;
+  padding: var(--fila-relleno);
+  border: 0;
+  border-radius: var(--fila-radio);
+  background: none;
+  color: var(--texto-tenue);
+  font: inherit;
+  cursor: pointer;
+}
+.menu__opcion[aria-selected="true"] {
+  background: var(--fila-seleccion);
+  color: var(--texto);
+}
+
 .caja__campo {
   width: 100%;
   box-sizing: border-box;
@@ -65,6 +85,8 @@ body {
   border-radius: var(--campo-radio);
   font: var(--fuente-pequena);
   overflow-wrap: anywhere;
+  /* Un aviso por línea cuando fallan los archivos de varias listas. */
+  white-space: pre-line;
 }
 
 .caja__titulo,
@@ -100,6 +122,8 @@ body {
 .grupo__total { color: var(--texto-tenue); font: var(--fuente-pequena); }
 
 .resultado__teclas {
+  /* Ocupa también la fila del grupo: un comando largo no lo empuja abajo. */
+  grid-row: span 2;
   font: var(--fuente-teclas);
   color: var(--teclas-texto);
   overflow-wrap: anywhere;

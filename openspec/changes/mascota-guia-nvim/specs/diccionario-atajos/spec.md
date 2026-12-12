@@ -44,6 +44,21 @@ El diccionario inicial MUST contener entre 250 y 300 entradas en español: todos
 - **WHEN** se busca `claude`
 - **THEN** aparece `<leader> ac` como abrir o cerrar Claude Code y `<leader> aa` como aceptar el diff
 
+### Requirement: Lista de comandos del shell
+Además del diccionario de atajos de Neovim, la app MUST tener una segunda lista, con los comandos del shell, en su propio archivo de texto (`shell.toml`) dentro de la carpeta de configuración y con el mismo formato de entrada (grupo, comando en el campo de teclas, acción y claves). Si el archivo no existe al arrancar, la app MUST crearlo con la lista inicial y MUST NOT sobrescribir uno existente. La lista inicial MUST contener entre 100 y 200 comandos básicos en español, agrupados por tarea y cada uno con claves. Los requisitos de recarga sin reiniciar y de archivo con errores MUST aplicarse a cada archivo por separado: un error en uno MUST NOT afectar a la otra lista. La verificación contra Neovim MUST NOT comprobar esta lista.
+
+#### Scenario: Primer arranque
+- **WHEN** la app arranca y no existe `shell.toml`
+- **THEN** lo crea con la lista inicial y buscar `renombrar` devuelve `mv viejo nuevo`
+
+#### Scenario: Sinónimos
+- **WHEN** el usuario busca `permission denied`
+- **THEN** aparece `chmod +x archivo`
+
+#### Scenario: Error solo en la lista del shell
+- **WHEN** el usuario guarda `shell.toml` con un error de sintaxis y abre la caja
+- **THEN** la caja avisa del error indicando el archivo y la línea, los comandos anteriores se siguen encontrando y los atajos de Neovim no muestran ningún aviso
+
 ### Requirement: Los cambios se ven sin reiniciar
 Después de que el usuario guarde el archivo de diccionario, la siguiente apertura de la caja MUST reflejar su contenido actual, sin reiniciar la app.
 

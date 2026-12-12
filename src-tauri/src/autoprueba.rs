@@ -58,7 +58,7 @@ fn tecla(app: &AppHandle, tecla: &str) {
 
 const RESUMEN: &str = "(() => { const t = (s) => [...document.querySelectorAll(s)].map((n) => n.textContent); \
     const caja = document.querySelector('.caja'); \
-    return JSON.stringify({ vista: caja.dataset.vista, oculta: caja.hidden, campo: document.querySelector('.caja__campo').value, \
+    return JSON.stringify({ vista: caja.dataset.vista, lista: caja.dataset.lista, pie: document.querySelector('.caja__pie').textContent, oculta: caja.hidden, campo: document.querySelector('.caja__campo').value, \
     enfocado: document.activeElement === document.querySelector('.caja__campo'), \
     grupos: t('.grupo__nombre').length, primeros: t('.resultado').slice(0, 3), total: t('.resultado').length, \
     vacio: document.querySelector('.caja__vacio').hidden ? null : document.querySelector('.caja__vacio').textContent, \
@@ -148,6 +148,30 @@ pub fn lanzar(app: &AppHandle) {
         interfaz(&app, "grupo elegido", RESUMEN);
         escribir(&app, "");
         interfaz(&app, "tras borrar", RESUMEN);
+
+        // 2b. Menú de listas: ← → con la caja vacía o viendo un grupo, y la
+        // búsqueda en las dos listas a la vez.
+        interfaz(
+            &app,
+            "menu",
+            "JSON.stringify({ oculto: document.querySelector('.menu').hidden, opciones: [...document.querySelectorAll('.menu__opcion')].map((b) => b.textContent + (b.getAttribute('aria-selected') === 'true' ? ' (activa)' : '')) })",
+        );
+        tecla(&app, "ArrowRight");
+        interfaz(&app, "flecha derecha: grupos del shell", RESUMEN);
+        tecla(&app, "ArrowDown");
+        tecla(&app, "Enter");
+        interfaz(&app, "grupo del shell", RESUMEN);
+        tecla(&app, "ArrowLeft");
+        interfaz(&app, "flecha izquierda desde un grupo: grupos de Neovim", RESUMEN);
+        escribir(&app, "copiar");
+        interfaz(
+            &app,
+            "copiar: resultados por lista, en orden",
+            "JSON.stringify([...document.querySelectorAll('.resultado__grupo')].map((n) => n.textContent.split(' · ')[0]).reduce((c, l) => { if (c.at(-1)?.[0] === l) c.at(-1)[1] += 1; else c.push([l, 1]); return c; }, []))",
+        );
+        tecla(&app, "ArrowRight");
+        interfaz(&app, "con texto escrito la flecha no cambia de lista", RESUMEN);
+        escribir(&app, "");
         escribir(&app, "<img src=x onerror=alert(1)>");
         interfaz(&app, "marcado", RESUMEN);
 
@@ -194,6 +218,17 @@ pub fn lanzar(app: &AppHandle) {
         pausa(600);
         escribir(&app, "panelprueba");
         interfaz(&app, "diccionario roto", RESUMEN);
+        en_hilo_principal(&app, cerrar_caja_interna);
+        pausa(500);
+
+        // 6b. Romper también la lista del shell: un aviso por archivo, y sus
+        // comandos anteriores se siguen encontrando.
+        let shell = carpeta.leer(Archivo::Shell).ok().flatten().unwrap_or_default();
+        carpeta.escribir(Archivo::Shell, &format!("{shell}\n[[atajo]]\ngrupo = \"roto\n")).unwrap();
+        en_hilo_principal(&app, abrir_caja);
+        pausa(600);
+        escribir(&app, "renombrar");
+        interfaz(&app, "shell roto", RESUMEN);
         en_hilo_principal(&app, cerrar_caja_interna);
         pausa(500);
 

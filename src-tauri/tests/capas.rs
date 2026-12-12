@@ -70,7 +70,7 @@ fn solo_un_modulo_toca_el_disco_y_solo_dos_lanzan_procesos() {
         if texto.contains("Command::new") || texto.contains("ShellExecuteW(") {
             assert!(
                 nombre == "verificar.rs" || en(&ruta, "plataforma"),
-                "{}: solo la verificación (nvim) y abrir el diccionario lanzan programas",
+                "{}: solo la verificación (nvim) y abrir el diccionario o la lista del shell lanzan programas",
                 ruta.display()
             );
         }

@@ -1,0 +1,844 @@
+# Comandos del shell de la mascota: la lista «Shell» del menú de la caja.
+#
+# Edítalo a tu gusto: la mascota lo vuelve a leer la próxima vez que abras la
+# caja. Si queda un error, la caja te dice en qué línea está y sigue usando la
+# última versión válida.
+#
+# Tiene el mismo formato que atajos.toml. Cada [[atajo]] tiene:
+#   grupo   (obligatorio)  Grupo con el que aparece en la lista.
+#   teclas  (obligatorio)  El comando, tal como se escribe en la terminal.
+#   accion  (obligatorio)  Qué hace.
+#   claves  (opcional)     Otras palabras con las que lo buscarías. Las tildes y
+#                          las mayúsculas dan igual.
+#   propio  (opcional)     true = comando o alias tuyo (aparece con ★).
+#
+# El orden de los grupos y de los comandos en pantalla es el de este archivo.
+# La búsqueda de la caja mira a la vez en esta lista y en la de Neovim.
+
+
+# ──────── Moverte por carpetas ────────
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "pwd"
+accion = "Mostrar la ruta completa de la carpeta en la que estás"
+claves = ["dónde estoy", "ruta actual", "directorio actual", "ubicación"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "ls"
+accion = "Listar lo que hay en la carpeta actual"
+claves = ["ver archivos", "contenido", "listado", "directorio", "dir"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "ls carpeta"
+accion = "Listar otra carpeta sin entrar en ella"
+claves = ["ver archivos", "contenido", "directorio"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd carpeta"
+accion = "Entrar en una carpeta"
+claves = ["cambiar de carpeta", "ir a", "directorio", "navegar"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd carpeta/subcarpeta"
+accion = "Entrar varias carpetas de una vez"
+claves = ["cambiar de carpeta", "ruta", "directorio"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd .."
+accion = "Subir a la carpeta de arriba"
+claves = ["volver", "atrás", "carpeta padre", "salir de la carpeta", "nivel"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd ../.."
+accion = "Subir dos carpetas"
+claves = ["volver", "atrás", "niveles"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd -"
+accion = "Volver a la carpeta en la que estabas antes"
+claves = ["anterior", "regresar", "última carpeta"]
+
+[[atajo]]
+grupo  = "Moverte por carpetas"
+teclas = "cd ~"
+accion = "Ir a tu carpeta personal"
+claves = ["home", "inicio", "casa", "usuario"]
+
+
+# ──────── Ver archivos ────────
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "ls -a"
+accion = "Listar todo, incluidos los archivos ocultos"
+claves = ["punto", "dotfiles", "escondidos", "todos"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "ls -l"
+accion = "Listar con detalle: permisos, dueño, tamaño y fecha"
+claves = ["detalles", "largo", "información", "peso", "modificado"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "ls -la"
+accion = "Listar con detalle e incluir los ocultos"
+claves = ["detalles", "todo", "escondidos"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "ls -lh"
+accion = "Listar con detalle y tamaños legibles (K, M, G)"
+claves = ["peso", "cuánto ocupa", "megas"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "cat archivo"
+accion = "Mostrar el contenido completo de un archivo"
+claves = ["ver", "leer", "imprimir", "abrir", "texto"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "head archivo"
+accion = "Mostrar las primeras 10 líneas de un archivo"
+claves = ["principio", "inicio", "comienzo", "arriba"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "head -n 3 archivo"
+accion = "Mostrar las primeras 3 líneas (o las que indiques)"
+claves = ["principio", "inicio", "comienzo"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "tail archivo"
+accion = "Mostrar las últimas 10 líneas de un archivo"
+claves = ["final", "fin", "cola", "abajo"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "tail -n 1 archivo"
+accion = "Mostrar solo la última línea (o las que indiques)"
+claves = ["final", "fin"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "tail -f archivo"
+accion = "Seguir un archivo en vivo mientras crece; Ctrl + C para salir"
+claves = ["log", "tiempo real", "vigilar", "monitorizar"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "less archivo"
+accion = "Abrir un archivo largo para recorrerlo; q para salir"
+claves = ["paginar", "visor", "leer", "desplazar"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "more archivo"
+accion = "Mostrar un archivo página a página"
+claves = ["paginar", "visor", "leer"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "wc -l archivo"
+accion = "Contar las líneas de un archivo"
+claves = ["cuántas líneas", "número de líneas", "total"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "file archivo"
+accion = "Decir qué tipo de archivo es"
+claves = ["formato", "clase", "extensión"]
+
+[[atajo]]
+grupo  = "Ver archivos"
+teclas = "tree"
+accion = "Dibujar las carpetas en forma de árbol"
+claves = ["estructura", "jerarquía", "directorios"]
+
+
+# ──────── Crear archivos y carpetas ────────
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "mkdir carpeta"
+accion = "Crear una carpeta"
+claves = ["nueva carpeta", "directorio", "hacer"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "mkdir -p a/b/c"
+accion = "Crear toda la cadena de carpetas de una vez"
+claves = ["anidadas", "subcarpetas", "ruta completa", "directorio"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "mkdir uno dos"
+accion = "Crear varias carpetas a la vez"
+claves = ["nuevas carpetas", "directorios"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "touch archivo"
+accion = "Crear un archivo vacío, o actualizar su fecha si ya existe"
+claves = ["nuevo archivo", "fecha de modificación"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "echo \"texto\""
+accion = "Imprimir un texto en pantalla"
+claves = ["mostrar", "escribir", "decir", "mensaje"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "echo \"texto\" > archivo"
+accion = "Escribir un texto en un archivo, borrando lo que tuviera"
+claves = ["guardar", "crear archivo con contenido", "sobrescribir"]
+
+[[atajo]]
+grupo  = "Crear archivos y carpetas"
+teclas = "echo \"texto\" >> archivo"
+accion = "Añadir un texto al final de un archivo"
+claves = ["agregar", "anexar", "append", "sumar una línea"]
+
+
+# ──────── Copiar, mover y borrar ────────
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "cp origen destino"
+accion = "Copiar un archivo"
+claves = ["duplicar", "copia", "clonar"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "cp archivo carpeta/"
+accion = "Copiar un archivo dentro de una carpeta"
+claves = ["duplicar", "copia"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "cp -r carpeta copia"
+accion = "Copiar una carpeta con todo su contenido"
+claves = ["duplicar", "recursivo", "directorio", "respaldo", "backup"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "mv archivo carpeta/"
+accion = "Mover un archivo a otra carpeta"
+claves = ["trasladar", "cambiar de sitio", "llevar"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "mv viejo nuevo"
+accion = "Renombrar un archivo o una carpeta"
+claves = ["cambiar el nombre", "rename"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "rm archivo"
+accion = "Borrar un archivo para siempre (no hay papelera)"
+claves = ["eliminar", "quitar", "suprimir", "delete"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "rm -r carpeta"
+accion = "Borrar una carpeta con todo lo que tiene"
+claves = ["eliminar", "quitar", "recursivo", "directorio"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "rm -i archivo"
+accion = "Borrar preguntando antes"
+claves = ["eliminar", "confirmar", "seguro", "con cuidado"]
+
+[[atajo]]
+grupo  = "Copiar, mover y borrar"
+teclas = "rmdir carpeta"
+accion = "Borrar una carpeta solo si está vacía"
+claves = ["eliminar", "quitar", "directorio"]
+
+
+# ──────── Comodines ────────
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "*"
+accion = "Comodín: cualquier cantidad de caracteres (ls *.txt)"
+claves = ["asterisco", "estrella", "patrón", "glob", "todos los archivos", "wildcard"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "?"
+accion = "Comodín: exactamente un carácter (ls foto?.jpg)"
+claves = ["interrogación", "patrón", "glob", "wildcard"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "[abc]"
+accion = "Comodín: uno de los caracteres entre corchetes"
+claves = ["patrón", "glob", "conjunto"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "[0-9]"
+accion = "Comodín: un dígito cualquiera; [a-z] es una letra minúscula"
+claves = ["corchetes", "rango", "número", "patrón"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "{a,b}"
+accion = "Generar un nombre por cada opción (mkdir app_{dev,prod})"
+claves = ["llaves", "variantes", "expansión", "varios nombres"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "{1..5}"
+accion = "Generar una secuencia de números; {01..12} rellena con ceros"
+claves = ["llaves", "rango", "serie", "expansión", "numerar"]
+
+[[atajo]]
+grupo  = "Comodines"
+teclas = "echo *.log"
+accion = "Ver en qué se convierte un patrón sin hacer nada más"
+claves = ["probar comodín", "comprobar", "antes de borrar"]
+
+
+# ──────── Buscar texto (grep) ────────
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep palabra archivo"
+accion = "Mostrar las líneas que contienen la palabra"
+claves = ["encontrar", "filtrar", "dentro de un archivo", "coincidencias"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -i palabra archivo"
+accion = "Buscar sin distinguir mayúsculas de minúsculas"
+claves = ["encontrar", "ignorar mayúsculas"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -n palabra archivo"
+accion = "Buscar mostrando el número de línea"
+claves = ["encontrar", "en qué línea", "posición"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -v palabra archivo"
+accion = "Mostrar las líneas que no contienen la palabra"
+claves = ["excluir", "invertir", "al revés", "todo menos", "descartar"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -c palabra archivo"
+accion = "Contar cuántas líneas contienen la palabra"
+claves = ["cuántas veces", "número de coincidencias"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -r palabra carpeta/"
+accion = "Buscar en todos los archivos de una carpeta y sus subcarpetas"
+claves = ["encontrar", "recursivo", "en todo el proyecto"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -l palabra *.txt"
+accion = "Decir solo en qué archivos aparece la palabra"
+claves = ["encontrar", "nombres de archivo", "dónde aparece"]
+
+[[atajo]]
+grupo  = "Buscar texto (grep)"
+teclas = "grep -rin palabra carpeta/"
+accion = "Buscar en toda la carpeta, sin distinguir mayúsculas y con número de línea"
+claves = ["encontrar", "recursivo", "proyecto", "combinar opciones"]
+
+
+# ──────── Buscar archivos (find) ────────
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -name \"nombre\""
+accion = "Buscar un archivo por su nombre desde aquí hacia abajo"
+claves = ["encontrar", "localizar", "dónde está"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -name \"*.jpg\""
+accion = "Buscar archivos por nombre con comodines"
+claves = ["encontrar", "extensión", "localizar"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -iname \"*.jpg\""
+accion = "Buscar por nombre sin distinguir mayúsculas"
+claves = ["encontrar", "ignorar mayúsculas"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -type d"
+accion = "Buscar solo carpetas"
+claves = ["encontrar", "directorios"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -type f"
+accion = "Buscar solo archivos"
+claves = ["encontrar", "ficheros"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -size +10k"
+accion = "Buscar archivos de más de 10 KB"
+claves = ["encontrar", "grandes", "pesados", "tamaño", "ocupan"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "find . -name \"*.tmp\" -delete"
+accion = "Buscar archivos y borrarlos"
+claves = ["eliminar", "limpiar", "temporales"]
+
+[[atajo]]
+grupo  = "Buscar archivos (find)"
+teclas = "$(comando)"
+accion = "Pegar el resultado de un comando dentro de otro"
+claves = ["sustitución", "argumento", "anidar", "dólar", "paréntesis"]
+
+
+# ──────── Tuberías y redirección ────────
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "a | b"
+accion = "Pasar la salida de un comando como entrada del siguiente"
+claves = ["pipe", "tubería", "encadenar", "conectar", "barra vertical"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando > archivo"
+accion = "Guardar la salida en un archivo, sobrescribiéndolo"
+claves = ["redirigir", "escribir en archivo", "exportar", "mayor que"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando >> archivo"
+accion = "Añadir la salida al final de un archivo"
+claves = ["redirigir", "agregar", "anexar", "append"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando 2> archivo"
+accion = "Guardar solo los errores en un archivo"
+claves = ["redirigir", "stderr", "fallos"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando > archivo 2>&1"
+accion = "Guardar la salida y los errores en el mismo archivo"
+claves = ["redirigir", "stderr", "stdout", "todo junto"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando 2> /dev/null"
+accion = "Descartar los errores"
+claves = ["ocultar", "silenciar", "ignorar", "stderr", "basura"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando < archivo"
+accion = "Usar un archivo como entrada del comando"
+claves = ["redirigir", "stdin", "menor que", "leer de"]
+
+[[atajo]]
+grupo  = "Tuberías y redirección"
+teclas = "comando | tee archivo"
+accion = "Ver la salida en pantalla y guardarla a la vez en un archivo"
+claves = ["duplicar", "mostrar", "registrar"]
+
+
+# ──────── Ordenar y contar ────────
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort archivo"
+accion = "Ordenar las líneas alfabéticamente"
+claves = ["orden", "clasificar"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort -n archivo"
+accion = "Ordenar como números"
+claves = ["numérico", "de menor a mayor"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort -r archivo"
+accion = "Ordenar al revés"
+claves = ["inverso", "descendente", "de mayor a menor"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort -u archivo"
+accion = "Ordenar y quitar las líneas repetidas"
+claves = ["duplicados", "únicos", "sin repetir"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "uniq archivo"
+accion = "Quitar las líneas repetidas que están seguidas"
+claves = ["duplicados", "únicos", "sin repetir"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort archivo | uniq -c"
+accion = "Contar cuántas veces aparece cada línea"
+claves = ["frecuencia", "repeticiones", "recuento"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "sort archivo | uniq -c | sort -rn | head -n 3"
+accion = "Mostrar las 3 líneas más repetidas"
+claves = ["ranking", "top", "frecuentes", "comunes"]
+
+[[atajo]]
+grupo  = "Ordenar y contar"
+teclas = "ls | wc -l"
+accion = "Contar cuántos archivos hay en la carpeta"
+claves = ["número de archivos", "total"]
+
+
+# ──────── Permisos ────────
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "chmod +x archivo"
+accion = "Dar permiso de ejecución"
+claves = ["ejecutable", "permitir ejecutar", "script", "permission denied"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "chmod -w archivo"
+accion = "Quitar el permiso de escritura"
+claves = ["solo lectura", "proteger", "bloquear"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "chmod 755 archivo"
+accion = "Permisos de script: el dueño puede todo; el resto, leer y ejecutar"
+claves = ["rwxr-xr-x", "ejecutable", "números"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "chmod 644 archivo"
+accion = "Permisos de archivo normal: el dueño lee y escribe; el resto solo lee"
+claves = ["rw-r--r--", "números"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "chmod 600 archivo"
+accion = "Permisos privados: solo el dueño lee y escribe"
+claves = ["rw-------", "secreto", "clave", "env", "ssh"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "./script.sh"
+accion = "Ejecutar un script de la carpeta actual"
+claves = ["correr", "lanzar", "run", "programa"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "bash script.sh"
+accion = "Ejecutar un script aunque no tenga permiso de ejecución"
+claves = ["correr", "lanzar", "sh"]
+
+[[atajo]]
+grupo  = "Permisos"
+teclas = "sudo comando"
+accion = "Ejecutar un comando como administrador"
+claves = ["root", "superusuario", "privilegios", "permiso denegado"]
+
+
+# ──────── Tu equipo y la red ────────
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "whoami"
+accion = "Decir con qué usuario estás conectado"
+claves = ["quién soy", "nombre de usuario", "sesión"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "id"
+accion = "Mostrar tu usuario y los grupos a los que perteneces"
+claves = ["uid", "sudo"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "hostname"
+accion = "Mostrar el nombre del equipo"
+claves = ["máquina", "servidor", "host"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "hostname -f"
+accion = "Mostrar el nombre completo del equipo, con el dominio"
+claves = ["fqdn", "máquina"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "hostname -I"
+accion = "Mostrar las direcciones IP del equipo"
+claves = ["mi ip", "red"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "uname -a"
+accion = "Mostrar el sistema operativo y la versión del kernel"
+claves = ["linux", "arquitectura"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "cat /etc/hosts"
+accion = "Ver la agenda local de nombres e IP"
+claves = ["dns local", "resolver nombres", "dominios"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip a"
+accion = "Listar las interfaces de red con sus direcciones IP"
+claves = ["mi ip", "tarjeta de red", "addr"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip -br a"
+accion = "Listar las interfaces de red resumidas, una por línea"
+claves = ["mi ip", "breve", "estado"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip -4 a"
+accion = "Mostrar solo las direcciones IPv4"
+claves = ["mi ip", "red"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip a show eth0"
+accion = "Mostrar una sola interfaz de red"
+claves = ["tarjeta de red", "mi ip"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip route"
+accion = "Mostrar la tabla de rutas y la puerta de enlace"
+claves = ["gateway", "router", "salida a internet"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ip link"
+accion = "Listar las interfaces de red sin sus direcciones"
+claves = ["tarjetas de red", "estado"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ifconfig"
+accion = "Ver las interfaces de red (comando antiguo; hoy se usa ip)"
+claves = ["mi ip", "tarjeta de red"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ping -c 4 destino"
+accion = "Comprobar si otro equipo responde y cuánto tarda"
+claves = ["conexión", "conectividad", "latencia", "caído", "internet", "red"]
+
+[[atajo]]
+grupo  = "Tu equipo y la red"
+teclas = "ping -c 3 -q destino"
+accion = "Comprobar la conexión mostrando solo el resumen"
+claves = ["paquetes perdidos", "latencia", "red"]
+
+
+# ──────── Web (curl) ────────
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl URL"
+accion = "Pedir una página y mostrar su contenido"
+claves = ["descargar", "petición", "http", "get", "api"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -I URL"
+accion = "Mostrar solo las cabeceras y el código de estado"
+claves = ["headers", "http", "status"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -i URL"
+accion = "Mostrar las cabeceras y el contenido"
+claves = ["headers", "respuesta completa"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -L URL"
+accion = "Seguir las redirecciones hasta la página final"
+claves = ["301", "302", "redirect"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -o archivo URL"
+accion = "Guardar la respuesta en un archivo"
+claves = ["descargar", "bajar", "download"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -s URL"
+accion = "Pedir sin barra de progreso, para usar con tuberías"
+claves = ["silencioso", "silent", "pipe"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -s -o /dev/null -w '%{http_code}' URL"
+accion = "Mostrar solo el código de estado"
+claves = ["status", "comprobar si responde", "200"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -X POST -d 'datos' URL"
+accion = "Enviar datos al servidor con POST"
+claves = ["formulario", "api", "mandar", "petición"]
+
+[[atajo]]
+grupo  = "Web (curl)"
+teclas = "curl -H \"Cabecera: valor\" URL"
+accion = "Añadir una cabecera a la petición"
+claves = ["header", "token", "autorización"]
+
+
+# ──────── Columnas y texto (cut, awk, tr) ────────
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "cut -d\" \" -f1 archivo"
+accion = "Quedarse con la primera columna, separando por espacios"
+claves = ["campo", "extraer", "recortar", "separador", "delimitador"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "cut -d\",\" -f2,3 archivo"
+accion = "Quedarse con las columnas 2 y 3 de un CSV"
+claves = ["campo", "extraer", "coma", "separador"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "awk '{print $1}' archivo"
+accion = "Imprimir la primera columna"
+claves = ["campo", "extraer"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "awk '{print $1, $9}' archivo"
+accion = "Imprimir las columnas 1 y 9"
+claves = ["campos", "extraer", "varias"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "awk '$8 == 500 {print $6}' archivo"
+accion = "Imprimir una columna solo en las líneas que cumplen una condición"
+claves = ["filtrar", "campo", "log"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "tr a-z A-Z"
+accion = "Cambiar unos caracteres por otros (aquí, a mayúsculas)"
+claves = ["reemplazar", "sustituir", "convertir"]
+
+[[atajo]]
+grupo  = "Columnas y texto (cut, awk, tr)"
+teclas = "rev"
+accion = "Dar la vuelta a cada línea, letra a letra"
+claves = ["invertir", "al revés", "espejo"]
+
+
+# ──────── Ayuda, historial y teclas ────────
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "man comando"
+accion = "Abrir el manual de un comando; q para salir"
+claves = ["ayuda", "documentación", "cómo se usa", "opciones"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "comando --help"
+accion = "Mostrar un resumen de la ayuda de un comando"
+claves = ["opciones", "cómo se usa", "flags"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "history"
+accion = "Listar los comandos que has escrito antes"
+claves = ["historial", "anteriores", "recordar"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "history | grep texto"
+accion = "Buscar en tu historial de comandos"
+claves = ["encontrar", "anteriores"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "clear"
+accion = "Limpiar la pantalla (igual que Ctrl + L)"
+claves = ["borrar la terminal", "vaciar", "despejar"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "date"
+accion = "Mostrar la fecha y la hora"
+claves = ["día", "reloj", "hoy"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "seq 5"
+accion = "Imprimir los números del 1 al 5"
+claves = ["secuencia", "contar", "serie", "rango"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "for x in a b c; do comando; done"
+accion = "Repetir un comando una vez por cada elemento de la lista"
+claves = ["bucle", "loop", "iterar", "ciclo"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "Tab"
+accion = "Autocompletar nombres de archivos y comandos"
+claves = ["completar", "tabulador"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "↑ / ↓"
+accion = "Recorrer los comandos anteriores"
+claves = ["historial", "repetir", "flecha"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "Ctrl + C"
+accion = "Detener el comando que está en marcha"
+claves = ["cancelar", "parar", "interrumpir", "matar", "salir"]
+
+[[atajo]]
+grupo  = "Ayuda, historial y teclas"
+teclas = "Ctrl + L"
+accion = "Limpiar la pantalla"
+claves = ["borrar la terminal", "clear"]
